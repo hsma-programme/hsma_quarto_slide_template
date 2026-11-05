@@ -329,7 +329,10 @@ iframe.stlite {
 // small. 0.55em matches Quarto exactly; drop to 0.5em (20px) for a gentler bump.
 // This scales the whole window, file tab and language icon included -- if the
 // 30px title bar feels cramped, raise --codewindow-header-height alongside it.
-.reveal .codewindow {
+// The extra `.slides` is for codewindow 1.7.0+, which moves its 0.45em into a
+// `.reveal .codewindow` rule. That ties with a plain `.reveal .codewindow` here,
+// and codewindow.css loads after this theme, so the tie would go its way.
+.reveal .slides .codewindow {
   font-size: 0.50em;
 }
 
