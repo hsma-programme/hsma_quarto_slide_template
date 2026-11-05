@@ -101,12 +101,28 @@ local function has_show_code(text)
   return text:find("%.show%-code%f[^%w_%-]") ~= nil
 end
 
+-- A heading's attributes are the {...} block at the very end of the line.
+-- Only that block counts: `.show-code` written in the title itself (e.g. in
+-- inline code) is just text.
+local function heading_attrs(line)
+  return line:match("(%b{})%s*$")
+end
+
+local function heading_has_show_code(line)
+  local attrs = heading_attrs(line)
+  return attrs ~= nil and has_show_code(attrs)
+end
+
 -- Removes `.show-code` from a heading's attribute block, dropping the block
 -- entirely if nothing else is left in it.
 local function clean_heading(line)
-  local cleaned = line:gsub("%s*%.show%-code%f[^%w_%-]", "")
-  cleaned = cleaned:gsub("{%s+", "{"):gsub("%s*{}%s*$", "")
-  return cleaned
+  local suffix = line:match("%b{}%s*$")
+  local title = line:sub(1, #line - #suffix)
+  local attrs = suffix:gsub("%s*%.show%-code%f[^%w_%-]", ""):gsub("{%s+", "{"):gsub("%s+$", "")
+  if attrs == "{}" then
+    return (title:gsub("%s+$", ""))
+  end
+  return title .. attrs
 end
 
 local function trim_blank_lines(lines, first, last)
@@ -151,7 +167,7 @@ local function collect_sources(lines)
         local hashes = line:match("^(#+)%s") or line:match("^(#+)$")
         local colons, rest = line:match("^%s*(:::+)%s*(.-)%s*$")
         if hashes then
-          local heading = { level = #hashes, line = i, show = has_show_code(line) }
+          local heading = { level = #hashes, line = i, show = heading_has_show_code(line) }
           table.insert(all_headings, heading)
         elseif colons then
           rest = rest:gsub("%s*:*$", "")
@@ -161,7 +177,9 @@ local function collect_sources(lines)
               table.insert(divs, { first = open.line + 1, last = i - 1 })
             end
           else
-            table.insert(stack, { line = i, show = has_show_code(rest) })
+            -- `::: show-code` (a bare class name) is also valid pandoc
+            local show = rest == "show-code" or has_show_code(rest)
+            table.insert(stack, { line = i, show = show })
           end
         end
       end
@@ -209,8 +227,23 @@ local function button(source)
 end
 
 function Pandoc(doc)
-  if not quarto.doc.is_format("html:js") then
-    return nil
+  -- The button and overlay are styled for reveal.js slides only. Elsewhere,
+  -- just remove the markers, so the same document can still be rendered to
+  -- other formats.
+  if not quarto.doc.is_format("revealjs") then
+    return doc:walk({
+      Div = function(el)
+        if el.classes:includes("show-code") then
+          return el.content
+        end
+      end,
+      Header = function(el)
+        if el.classes:includes("show-code") then
+          el.classes = el.classes:filter(function(c) return c ~= "show-code" end)
+          return el
+        end
+      end,
+    })
   end
 
   local lines = {}
