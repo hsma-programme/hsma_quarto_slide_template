@@ -215,6 +215,22 @@ iframe.stlite {
   width: 100%;
 }
 
+// Same shrink-wrap problem for a `.value-box-row`: its boxes stop filling the
+// slide, and a `columns="3"` row wraps early because its auto-fill grid thinks
+// there's only room for two.
+.reveal .value-box-row {
+  width: 100%;
+}
+
+// Centres whatever is inside it horizontally, e.g. a single value box (whose
+// `align` attribute only centres the text inside the box).
+// Usage: ::: {.centred}
+.reveal .centred {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
 .bg-amber { background-color:rgb(211, 123, 0) ; }
 
 .bg-light-grey { background-color:rgb(197, 197, 197) ; }
