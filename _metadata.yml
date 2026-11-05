@@ -84,3 +84,4 @@ filters:
   - bergam0t/focus-list
   - code-fullscreen
   - code-line-style
+  - show-code # "View code" button on slides marked {.show-code}

@@ -97,6 +97,15 @@ it needs. Give the extra deck its own `_quarto-<name>.yml` project profile
 the first deck's allowlist or vice versa), and always render it with
 `quarto render --profile <name> --output-dir docs_<name>`.
 
+## "View code" buttons
+
+The `show-code` filter (`_extensions/hsma-programme/show-code/`) adds a **View code** button to a slide, which opens an overlay with the markdown that built it and a copy button. The example slides use it so people can lift each feature straight into their own deck. Mark what to show in one of two ways:
+
+- `## Slide title {.show-code}` shows the whole slide, heading included (with `.show-code` removed).
+- A `::: {.show-code}` div shows just what's inside it. The div itself is removed when rendering, so it doesn't change the slide's layout. Give it one more colon than any div inside it (e.g. `:::: {.show-code}` around a `:::` div).
+
+The code shown is the original `.qmd` text, so it includes things that don't appear on the slide, such as `#| echo: false` cell options and `{{< include >}}` shortcodes. To get this, the filter re-reads the source files and matches up the marked divs and headings in order. If it ever prints a `show-code warning` about mismatched counts, look for a `.show-code` marker somewhere Pandoc doesn't treat as a div or heading.
+
 ## Custom title slide
 
 The first slide of the deck is generated from `title-slide.html` (a Quarto/Pandoc

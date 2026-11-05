@@ -1,0 +1,95 @@
+/* The button sits in the slide's bottom-right corner, which slide content
+   (left-aligned) rarely reaches. Slides are absolutely positioned by
+   reveal.js, so this is relative to the slide, not the window. */
+.reveal .show-code-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  font: 600 18px/1 monospace;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.reveal .show-code-btn:hover,
+.reveal .show-code-btn:focus-visible {
+  opacity: 1;
+}
+
+@media print {
+  .reveal .show-code-btn {
+    display: none;
+  }
+}
+
+.show-code-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.show-code-overlay[hidden] {
+  display: none;
+}
+
+.show-code-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(1000px, 100%);
+  max-height: 85vh;
+  border-radius: 10px;
+  background: #1e293b;
+  color: #e2e8f0;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.show-code-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #0f172a;
+  font: 600 15px/1.2 system-ui, sans-serif;
+}
+
+.show-code-title {
+  flex: 1;
+}
+
+.show-code-toolbar button {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  background: #334155;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.show-code-toolbar button:hover,
+.show-code-toolbar button:focus-visible {
+  background: #475569;
+}
+
+.show-code-pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow: auto;
+  font: 15px/1.5 ui-monospace, Consolas, monospace;
+  /* Wrap rather than scroll sideways: value-box attribute lists get long.
+     Only the display wraps - the copied text is unchanged. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
