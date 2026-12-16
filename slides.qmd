@@ -105,6 +105,13 @@ Link straight to the all-steps version from a course page by adding `?fragments=
 [Slides](index.html) · [Slides with all steps shown](index.html?fragments=false)
 :::
 
+## Showing all steps - things to watch {.smaller}
+
+- **Check each slide still makes sense when it's complete.** With steps off, a slide shows everything at once, including an answer you reveal on a click. If an exercise's answer should stay hidden until the session, keep it on its own slide.
+- **Fragments that disappear again stay hidden.** `fade-out`, `current-visible` and the code focus slide's `.current-only` fragments are hidden, as they would be at the end of the slide, so don't put anything students need to keep in them.
+- **Code steps are merged.** A `code-line-style` block with several steps highlights every step's lines at once, and a typewriter block shows its final version, with its captions as a numbered list.
+- **The choice is remembered in each browser.** If the deck opens with all steps shown when you come to present, a notice says so: press **A** to step through again.
+
 # Code Examples
 
 ## Defining code snippets in the qmd file {.show-code}
@@ -277,6 +284,80 @@ st.write(f"Chosen value: {chosen_value}")
 :::
 ::::
 
+## Typing out code, with captions
+
+Write a line of text after a version and it becomes that version's caption. The caption changes as the next version starts typing, so you can explain each step as it appears.
+
+:::: {.show-code}
+::: {.code-typewriter}
+```{.python}
+name = st.text_input("What's your name?")
+```
+
+Ask for a name.
+
+```{.python}
+name = st.text_input("What's your name?")
+
+if name:
+    st.write(f"Hello, {name}!")
+```
+
+Greet them, but only once they've typed something: `name` is `""` until then.
+:::
+::::
+
+## Editing a line in place
+
+When only part of a line changes, just that part is deleted and retyped. `typed-highlight="true"` puts a background behind the new code, so students can see exactly what changed.
+
+:::: {.show-code}
+::: {.code-typewriter typed-highlight="true"}
+```{.python}
+def patient_generator(self):
+    while True:
+        yield self.env.timeout(5)
+        self.env.process(self.attend_clinic())
+```
+
+A patient arrives exactly every 5 minutes.
+
+```{.python}
+def patient_generator(self):
+    while True:
+        sampled_inter = random.expovariate(1 / 5)
+        yield self.env.timeout(sampled_inter)
+        self.env.process(self.attend_clinic())
+```
+
+Now they arrive every 5 minutes *on average*, sampled from an exponential distribution.
+:::
+::::
+
+## Code that follows the explanation
+
+Give `code-line-style-follow` a CSS selector and the code's steps move along with other fragments on the slide, here the bullets on the right. `li.fragment` matches the items of an `.incremental` list.
+
+::::: {.show-code}
+:::: {.columns}
+::: {.column width="55%"}
+```{.python code-line-style="|focus:1|focus:2|focus:3-4" code-line-style-follow="li.fragment" code-line-style-preset="emphasis"}
+with self.nurse.request() as req:
+    yield req
+    sampled_time = random.expovariate(1 / 6)
+    yield self.env.timeout(sampled_time)
+```
+:::
+::: {.column width="45%"}
+::: {.incremental}
+- Ask for a nurse
+- Wait in the queue until one is free
+- Spend some time with them
+:::
+:::
+::::
+:::::
+
 ## Embedded Streamlit {.show-code}
 
 ```{stlite-python}
@@ -397,6 +478,27 @@ Add `.lightbox` to an image and clicking it opens it full screen. Use this for d
 ::: {.show-code}
 ![](assets/2025-06-25-16-29-01.png){.lightbox height=300 fig-alt="GitHub Pages settings, publishing from the docs folder of the main branch"}
 :::
+
+## GIFs that play once
+
+A GIF that loops forever pulls attention away from whatever you say next. Add `.play-once` and it plays once, then holds its last frame. It starts again whenever you come back to the slide, and when you click it.
+
+::::: {.show-code}
+:::: {.columns}
+::: {.column width="50%"}
+**Loops** (the default)
+
+![](assets/sample_queue.gif){width="95%" fig-alt="Four patients join a queue and are seen by a nurse one at a time"}
+:::
+::: {.column width="50%"}
+**`.play-once`**
+
+![](assets/sample_queue.gif){.play-once width="95%" fig-alt="Four patients join a queue and are seen by a nurse one at a time"}
+:::
+::::
+:::::
+
+`{gif-plays=3}` plays a GIF three times, and `.play-once` after a slide's title applies to every GIF on it.
 
 ## Embedding a website
 
@@ -657,6 +759,53 @@ Or add `.pyodide-try` to a Python code block for a button that opens the window 
 waits = [12, 45, 7, 30]
 print(f"Mean wait: {sum(waits) / len(waits)} minutes")
 ```
+:::
+
+## Try it buttons that build on each other
+
+Buttons with the same `group` share their variables, like cells in a notebook, so run the left one before the right one. A `.pyodide-setup` block runs first and isn't shown on the slide.
+
+::::: {.show-code}
+```{.python .pyodide-setup group="waits"}
+import pandas as pd
+```
+
+:::: {.columns}
+::: {.column width="50%"}
+```{.python .pyodide-try group="waits" show-code="true"}
+waits = pd.DataFrame({
+    "clinic": ["A", "A", "B", "B"],
+    "wait": [12, 45, 7, 30],
+})
+waits
+```
+:::
+::: {.column width="50%"}
+```{.python .pyodide-try group="waits" show-code="true" label="Then try this"}
+waits.groupby("clinic")["wait"].mean()
+```
+:::
+::::
+:::::
+
+## Plots from a Try it button
+
+`autorun="true"` runs the code as soon as the window opens, so one click shows the plot. Packages that come with Pyodide, such as numpy, pandas and matplotlib, load when they're imported.
+
+::: {.show-code}
+```{.python .pyodide-try show-code="true" autorun="true" label="Show the plot"}
+import matplotlib.pyplot as plt
+import numpy as np
+
+waits = np.random.exponential(20, 500)
+plt.hist(waits, bins=30)
+plt.xlabel("Wait (minutes)")
+plt.show()
+```
+:::
+
+::: {.notes}
+Python only downloads the first time a window is opened, which takes a few seconds. Open one before the session starts, or set `preload: idle` under `pyodide-popup` in `_metadata.yml`.
 :::
 
 ## Custom title slide layout
