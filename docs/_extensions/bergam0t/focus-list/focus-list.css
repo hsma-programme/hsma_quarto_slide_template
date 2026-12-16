@@ -31,6 +31,19 @@
   content: "▪";
 }
 
+/* Ordered lists: the filter puts each item's number on its fragment as
+   data-marker, so the number fades and dims along with the text. Numbers are
+   right-aligned so "9." and "10." line up on the dot */
+.reveal .focus-list ol {
+  padding-left: 1.6em !important;
+}
+
+.reveal .focus-list .fragment[data-marker]::before {
+  content: attr(data-marker);
+  left: auto;
+  right: calc(100% + 0.3em);
+}
+
 /* Hide before appearing - transparent instead of fighting opacity */
 .reveal .focus-list .fragment:not(.visible) {
   color: transparent !important;
@@ -49,5 +62,10 @@
 /* An item stays lit while one of its subpoints is current, so the sub-list
    keeps its heading. Add .dim-parents to the div to opt out of this. */
 .reveal .focus-list:not(.dim-parents) li:has(li .fragment.current-fragment) > .fragment.visible {
+  color: inherit !important;
+}
+
+/* With fragment-toggle's "show all steps", every item is shown in full */
+.reveal.fragments-off .focus-list .fragment.visible {
   color: inherit !important;
 }

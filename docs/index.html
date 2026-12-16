@@ -16,12 +16,21 @@
 <link href="slides_files/libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script src="slides_files/libs/quarto-contrib/stlite/iframeResizer.min.js"></script>
 <script src="slides_files/libs/quarto-contrib/stlite/stlite.js"></script>
-<link href="slides_files/libs/quarto-contrib/stlite/stlite_iframe_style.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-contrib/stlite/style.css" rel="stylesheet">
 <link href="slides_files/libs/quarto-contrib/grid-no-htext-1.0.0/grid_no_htext.css" rel="stylesheet">
 <link href="slides_files/libs/quarto-contrib/value-box-styles-1.0.0/value-box.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link href="slides_files/libs/quarto-contrib/focus-list-styles-1.1.0/focus-list.css" rel="stylesheet">
-<link href="slides_files/libs/quarto-contrib/code-line-style-0.1.0/code-line-style.css" rel="stylesheet"><meta charset="utf-8">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-contrib/focus-list-styles-1.3.0/focus-list.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-contrib/code-line-style-0.2.0/code-line-style.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-contrib/code-typewriter-0.7.0/code-typewriter.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-contrib/pyodide-popup-0.3.0/pyodide-popup.css" rel="stylesheet">
+<script src="slides_files/libs/quarto-contrib/show-code-1.1.0/show-code.js"></script>
+<link href="slides_files/libs/quarto-contrib/show-code-1.1.0/show-code.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-contrib/fragment-toggle-0.1.0/fragment-toggle.css" rel="stylesheet">
+<script src="slides_files/libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="slides_files/libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.0">
 
   <meta name="author" content="Session Lead, Coauthors">
@@ -116,17 +125,17 @@
     code span.vs { color: #abe338; } /* VerbatimString */
     code span.wa { color: #dcc6e0; } /* Warning */
   </style>
-  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-49bd343b9d358ea9a7f1d663470a30c9.css">
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-84f4b323c7aa8a90bfcce036c52755f8.css">
   <link href="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="slides_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
-  <link href="slides_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/verticator/verticator.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-pointer/pointer.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-code-focus/codefocus.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/revealjs-a11y/a11y.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-codewindow/codewindow.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/reveal-deck-search/deck-search.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/reveal-gif-control/gif-control.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
     .reveal div.sourceCode {
@@ -4113,6 +4122,8 @@
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
+  <script>window.PyodidePopupConfig = {"button":true,"fontSize":20,"key":"y","menu":true,"preload":false,"pyodideVersion":"314.0.8","tryAll":false};</script>
+  <script>window.FragmentToggleConfig = {"key":"a","remember":true,"menu":true};</script>
 </head>
 <body class="quarto-dark">
   <div class="reveal">
@@ -4208,6 +4219,34 @@ from `_metadata.yml`), then include it below in delivery order. See
 <section id="slide-example" class="slide level2">
 <h2>Slide Example</h2>
 <p>This is a slide with some text on it.</p>
+</section>
+<section id="view-code-buttons" class="slide level2">
+<h2>View code buttons</h2>
+<button type="button" class="show-code-btn" data-code="## View code buttons
+
+Click the **View code** button in the bottom-right corner of a slide to see the markdown that built it, and copy it into your own deck.
+
+To add the button to your own slides:
+
+- `{.show-code}` after a slide's title shows the whole slide
+- a `::: {.show-code}` div around part of a slide shows just that part, without changing the slide's layout" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<p>Click the <strong>View code</strong> button in the bottom-right corner of a slide to see the markdown that built it, and copy it into your own deck.</p>
+<p>To add the button to your own slides:</p>
+<ul>
+<li><code>{.show-code}</code> after a slide’s title shows the whole slide</li>
+<li>a <code>::: {.show-code}</code> div around part of a slide shows just that part, without changing the slide’s layout</li>
+</ul>
+</section>
+<section id="using-the-slides-after-the-session" class="slide level2">
+<h2>Using the slides after the session</h2>
+<p>Students coming back to a deck as reference material can:</p>
+<ul>
+<li>press <strong>A</strong> (or <strong>Tools → Show all steps</strong> in the ☰ menu) to show every slide complete, with no fragments or code steps to click through</li>
+<li>press <strong>Ctrl+Shift+F</strong> (or the <strong>Search</strong> tab in the ☰ menu) to find a slide, e.g.&nbsp;the one with <code>st.session_state</code> on it</li>
+</ul>
+<p>Link straight to the all-steps version from a course page by adding <code>?fragments=false</code> to the deck’s URL:</p>
+<button type="button" class="show-code-btn" data-code="[Slides](index.html) · [Slides with all steps shown](index.html?fragments=false)" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<p><a href="index.html">Slides</a> · <a href="index.html?fragments=false">Slides with all steps shown</a></p>
 </section></section>
 <section>
 <section id="code-examples" class="title-slide slide level1 center">
@@ -4216,7 +4255,14 @@ from `_metadata.yml`), then include it below in delivery order. See
 </section>
 <section id="defining-code-snippets-in-the-qmd-file" class="slide level2">
 <h2>Defining code snippets in the qmd file</h2>
-<div id="244d786c" class="cell" data-execution_count="1">
+<button type="button" class="show-code-btn" data-code="## Defining code snippets in the qmd file
+
+```{python}
+import plotly.express as px
+
+px.scatter(x=[1,2,3], y=[2,3,4])
+```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div id="3aacc45f" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-label="1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
 <span id="cb1-2"><a href="" aria-label="2"></a></span>
 <span id="cb1-3"><a href="" aria-label="3"></a>px.scatter(x<span class="op">=</span>[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], y<span class="op">=</span>[<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -4224,16 +4270,27 @@ from `_metadata.yml`), then include it below in delivery order. See
 </section>
 <section id="defining-and-running-code-snippets-in-the-qmd-file" class="slide level2">
 <h2>Defining and running code snippets in the qmd file</h2>
-<div id="51c73f01" class="cell" data-execution_count="2">
+<button type="button" class="show-code-btn" data-code="## Defining and running code snippets in the qmd file
+
+```{python}
+#| eval: true
+
+import plotly.express as px
+import plotly.io as pio
+pio.renderers.default = &quot;notebook&quot;
+
+px.scatter(x=[1,2,3], y=[2,3,4], height=400)
+```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div id="f91a63fb" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-label="1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
 <span id="cb2-2"><a href="" aria-label="2"></a><span class="im">import</span> plotly.io <span class="im">as</span> pio</span>
 <span id="cb2-3"><a href="" aria-label="3"></a>pio.renderers.default <span class="op">=</span> <span class="st">"notebook"</span></span>
 <span id="cb2-4"><a href="" aria-label="4"></a></span>
 <span id="cb2-5"><a href="" aria-label="5"></a>px.scatter(x<span class="op">=</span>[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], y<span class="op">=</span>[<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>], height<span class="op">=</span><span class="dv">400</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
-<div style="height:400px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                    <div id="9349cf5a-dd25-477b-a5e3-b8de6684e3b0" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("9349cf5a-dd25-477b-a5e3-b8de6684e3b0")) {                    Plotly.newPlot(                        "9349cf5a-dd25-477b-a5e3-b8de6684e3b0",                        [{"hovertemplate":"x=%{x}\u003cbr\u003ey=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","symbol":"circle"},"mode":"markers","name":"","orientation":"v","showlegend":false,"x":{"dtype":"i1","bdata":"AQID"},"xaxis":"x","y":{"dtype":"i1","bdata":"AgME"},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"x"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"y"}},"legend":{"tracegroupgap":0},"margin":{"t":60},"height":400},                        {"responsive": true}                    ).then(function(){
+<div style="height:400px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                    <div id="45621cbc-7730-4d36-a345-34698904235d" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("45621cbc-7730-4d36-a345-34698904235d")) {                    Plotly.newPlot(                        "45621cbc-7730-4d36-a345-34698904235d",                        [{"hovertemplate":"x=%{x}\u003cbr\u003ey=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","symbol":"circle"},"mode":"markers","name":"","orientation":"v","showlegend":false,"x":{"dtype":"i1","bdata":"AQID"},"xaxis":"x","y":{"dtype":"i1","bdata":"AgME"},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"x"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"y"}},"legend":{"tracegroupgap":0},"margin":{"t":60},"height":400},                        {"responsive": true}                    ).then(function(){
                             
-var gd = document.getElementById('9349cf5a-dd25-477b-a5e3-b8de6684e3b0');
+var gd = document.getElementById('45621cbc-7730-4d36-a345-34698904235d');
 var x = new MutationObserver(function (mutations, observer) {{
         var display = window.getComputedStyle(gd).display;
         if (!display || display === 'none') {{
@@ -4261,11 +4318,23 @@ if (outputEl) {{
 </section>
 <section id="including-just-the-output" class="slide level2">
 <h2>Including just the output</h2>
-<div id="12307cd0" class="cell" data-execution_count="3">
+<button type="button" class="show-code-btn" data-code="## Including just the output
+
+```{python}
+#| eval: true
+#| echo: false
+
+import plotly.express as px
+import plotly.io as pio
+pio.renderers.default = &quot;notebook&quot;
+
+px.scatter(x=[1,2,3], y=[2,3,4])
+```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div id="b891bb8f" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
-<div style="height:525px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                    <div id="26df3b3b-5ce9-4221-ac41-d9018f6c4f95" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("26df3b3b-5ce9-4221-ac41-d9018f6c4f95")) {                    Plotly.newPlot(                        "26df3b3b-5ce9-4221-ac41-d9018f6c4f95",                        [{"hovertemplate":"x=%{x}\u003cbr\u003ey=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","symbol":"circle"},"mode":"markers","name":"","orientation":"v","showlegend":false,"x":{"dtype":"i1","bdata":"AQID"},"xaxis":"x","y":{"dtype":"i1","bdata":"AgME"},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"x"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"y"}},"legend":{"tracegroupgap":0},"margin":{"t":60}},                        {"responsive": true}                    ).then(function(){
+<div style="height:525px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                    <div id="6e2a3016-50f3-4008-948d-ba41c88b7f34" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("6e2a3016-50f3-4008-948d-ba41c88b7f34")) {                    Plotly.newPlot(                        "6e2a3016-50f3-4008-948d-ba41c88b7f34",                        [{"hovertemplate":"x=%{x}\u003cbr\u003ey=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","symbol":"circle"},"mode":"markers","name":"","orientation":"v","showlegend":false,"x":{"dtype":"i1","bdata":"AQID"},"xaxis":"x","y":{"dtype":"i1","bdata":"AgME"},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"x"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"y"}},"legend":{"tracegroupgap":0},"margin":{"t":60}},                        {"responsive": true}                    ).then(function(){
                             
-var gd = document.getElementById('26df3b3b-5ce9-4221-ac41-d9018f6c4f95');
+var gd = document.getElementById('6e2a3016-50f3-4008-948d-ba41c88b7f34');
 var x = new MutationObserver(function (mutations, observer) {{
         var display = window.getComputedStyle(gd).display;
         if (!display || display === 'none') {{
@@ -4293,24 +4362,242 @@ if (outputEl) {{
 </section>
 <section id="importing-code-snippets-from-files" class="slide level2">
 <h2>Importing code snippets from files</h2>
-<div id="0ee8c75e" class="cell" data-execution_count="4">
+<button type="button" class="show-code-btn" data-code="## Importing code snippets from files
+
+```{python}
+{{< include code_examples/code_example_1.py >}}
+```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div id="3dd4c657" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a><span class="bu">print</span>(<span class="st">"Never gonna give you up"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="importing-and-running-code-snippets" class="slide level2">
 <h2>Importing and running code snippets</h2>
-<div id="15eab844" class="cell" data-execution_count="5">
+<button type="button" class="show-code-btn" data-code="## Importing and running code snippets
+
+```{python}
+#| eval: true
+{{< include code_examples/code_example_1.py >}}
+```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div id="a9487cf5" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-label="1"></a><span class="bu">print</span>(<span class="st">"Never gonna give you up"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Never gonna give you up</code></pre>
 </div>
 </div>
 </section>
+<section id="code-windows" class="slide level2">
+<h2>Code windows</h2>
+<p>Wrap a code block in a <code>.codewindow</code> div to frame it as an editor window. A line of text before the code becomes the file tab, so students can see which file the code belongs in.</p>
+<button type="button" class="show-code-btn" data-code="::: {.codewindow .python}
+model.py
+```{.python}
+class Model:
+    def __init__(self, param):
+        self.param = param
+        self.env = simpy.Environment()
+        self.patient_counter = 0
+```
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="codewindow python">
+<p>model.py</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="" aria-label="1"></a><span class="kw">class</span> Model:</span>
+<span id="cb6-2"><a href="" aria-label="2"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, param):</span>
+<span id="cb6-3"><a href="" aria-label="3"></a>        <span class="va">self</span>.param <span class="op">=</span> param</span>
+<span id="cb6-4"><a href="" aria-label="4"></a>        <span class="va">self</span>.env <span class="op">=</span> simpy.Environment()</span>
+<span id="cb6-5"><a href="" aria-label="5"></a>        <span class="va">self</span>.patient_counter <span class="op">=</span> <span class="dv">0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="highlighting-what-changed" class="slide level2">
+<h2>Highlighting what changed</h2>
+<p>When you build up some code over several slides, dim the lines students have already seen so the new ones stand out (<code>code-line-style</code> with the <code>emphasis</code> preset). Also mark the new lines with a <code># NEW</code> comment, so they’re still easy to spot when students copy the code.</p>
+<button type="button" class="show-code-btn" data-code="::: {.codewindow .python}
+model.py
+```{.python code-line-style=&quot;dim:1-5,focus:6&quot; code-line-style-preset=&quot;emphasis&quot;}
+class Model:
+    def __init__(self, param):
+        self.param = param
+        self.env = simpy.Environment()
+        self.patient_counter = 0
+        self.logger = EventLogger(env=self.env)  # NEW
+```
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="codewindow python">
+<p>model.py</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-code-line-style="dim:1-5,focus:6" data-code-line-style-preset="emphasis"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="" aria-label="1"></a><span class="kw">class</span> Model:</span>
+<span id="cb7-2"><a href="" aria-label="2"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, param):</span>
+<span id="cb7-3"><a href="" aria-label="3"></a>        <span class="va">self</span>.param <span class="op">=</span> param</span>
+<span id="cb7-4"><a href="" aria-label="4"></a>        <span class="va">self</span>.env <span class="op">=</span> simpy.Environment()</span>
+<span id="cb7-5"><a href="" aria-label="5"></a>        <span class="va">self</span>.patient_counter <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-6"><a href="" aria-label="6"></a>        <span class="va">self</span>.logger <span class="op">=</span> EventLogger(env<span class="op">=</span><span class="va">self</span>.env)  <span class="co"># NEW</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="stepping-through-code" class="slide level2">
+<h2>Stepping through code</h2>
+<p>Separate <code>code-line-style</code> steps with <code>|</code> and each click moves the focus to the next part of the code. The leading <code>|</code> means the code starts with nothing highlighted.</p>
+<button type="button" class="show-code-btn" data-code="::: {.codewindow .python}
+trial.py
+```{.python code-line-style=&quot;|focus:1-3|focus:5-8|focus:10-11&quot; code-line-style-preset=&quot;emphasis&quot;}
+class Trial:
+    def __init__(self, param):
+        self.param = param
+
+    def run_trial(self):
+        for run in range(self.param.number_of_runs):
+            my_model = Model(self.param, run_number=run)
+            my_model.run()
+
+    def get_results(self):
+        return pd.DataFrame(self.results)
+```
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="codewindow python">
+<p>trial.py</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-code-line-style="|focus:1-3|focus:5-8|focus:10-11" data-code-line-style-preset="emphasis"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="" aria-label="1"></a><span class="kw">class</span> Trial:</span>
+<span id="cb8-2"><a href="" aria-label="2"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, param):</span>
+<span id="cb8-3"><a href="" aria-label="3"></a>        <span class="va">self</span>.param <span class="op">=</span> param</span>
+<span id="cb8-4"><a href="" aria-label="4"></a></span>
+<span id="cb8-5"><a href="" aria-label="5"></a>    <span class="kw">def</span> run_trial(<span class="va">self</span>):</span>
+<span id="cb8-6"><a href="" aria-label="6"></a>        <span class="cf">for</span> run <span class="kw">in</span> <span class="bu">range</span>(<span class="va">self</span>.param.number_of_runs):</span>
+<span id="cb8-7"><a href="" aria-label="7"></a>            my_model <span class="op">=</span> Model(<span class="va">self</span>.param, run_number<span class="op">=</span>run)</span>
+<span id="cb8-8"><a href="" aria-label="8"></a>            my_model.run()</span>
+<span id="cb8-9"><a href="" aria-label="9"></a></span>
+<span id="cb8-10"><a href="" aria-label="10"></a>    <span class="kw">def</span> get_results(<span class="va">self</span>):</span>
+<span id="cb8-11"><a href="" aria-label="11"></a>        <span class="cf">return</span> pd.DataFrame(<span class="va">self</span>.results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="before-and-after" class="slide level2">
+<h2>Before and after</h2>
+<button type="button" class="show-code-btn" data-code="## Before and after
+
+:::: {.columns}
+
+::: {.column width='50%'}
+**Before** - `hi:` marks the lines to delete
+
+::: {.codewindow .python}
+model.py
+```{.python code-line-numbers=&quot;false&quot; code-line-style=&quot;hi:5&quot;}
+def attend_clinic(self, patient):
+    start = self.env.now
+    with self.nurse.request() as req:
+        yield req
+        print(f&quot;Seen at {self.env.now}&quot;)
+        patient.wait = self.env.now - start
+```
+:::
+:::
+
+::: {.column width='50%'}
+**After** - `chg:` marks the edited lines
+
+::: {.codewindow .python}
+model.py
+```{.python code-line-numbers=&quot;false&quot; code-line-style=&quot;chg:3&quot;}
+def attend_clinic(self, patient):
+    start = self.env.now
+    with self.nurse.request(priority=1) as req:
+        yield req
+        patient.wait = self.env.now - start
+```
+:::
+:::
+
+::::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Before</strong> - <code>hi:</code> marks the lines to delete</p>
+<div class="codewindow python">
+<p>model.py</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-code-line-style="hi:5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> attend_clinic(<span class="va">self</span>, patient):</span>
+<span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a>    start <span class="op">=</span> <span class="va">self</span>.env.now</span>
+<span id="cb9-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="va">self</span>.nurse.request() <span class="im">as</span> req:</span>
+<span id="cb9-4"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">yield</span> req</span>
+<span id="cb9-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Seen at </span><span class="sc">{</span><span class="va">self</span><span class="sc">.</span>env<span class="sc">.</span>now<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb9-6"><a href="" aria-hidden="true" tabindex="-1"></a>        patient.wait <span class="op">=</span> <span class="va">self</span>.env.now <span class="op">-</span> start</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:50%;">
+<p><strong>After</strong> - <code>chg:</code> marks the edited lines</p>
+<div class="codewindow python">
+<p>model.py</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-code-line-style="chg:3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> attend_clinic(<span class="va">self</span>, patient):</span>
+<span id="cb10-2"><a href="" aria-hidden="true" tabindex="-1"></a>    start <span class="op">=</span> <span class="va">self</span>.env.now</span>
+<span id="cb10-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="va">self</span>.nurse.request(priority<span class="op">=</span><span class="dv">1</span>) <span class="im">as</span> req:</span>
+<span id="cb10-4"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">yield</span> req</span>
+<span id="cb10-5"><a href="" aria-hidden="true" tabindex="-1"></a>        patient.wait <span class="op">=</span> <span class="va">self</span>.env.now <span class="op">-</span> start</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+</section>
+<section id="typing-out-code" class="slide level2">
+<h2>Typing out code</h2>
+<p>Put two or more versions of a code block in a <code>.code-typewriter</code> div, and each click types the changes from one version to the next. This works well for building up code with beginners, as it gives you time to talk through each addition.</p>
+<button type="button" class="show-code-btn" data-code="::: {.code-typewriter}
+```{.python}
+import streamlit as st
+
+st.slider(&quot;Pick a number&quot;, 0, 10)
+```
+
+```{.python}
+import streamlit as st
+
+chosen_value = st.slider(&quot;Pick a number&quot;, 0, 10)
+```
+
+```{.python}
+import streamlit as st
+
+chosen_value = st.slider(&quot;Pick a number&quot;, 0, 10)
+
+st.write(f&quot;Chosen value: {chosen_value}&quot;)
+```
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="code-typewriter" data-ct-autoplay="false" data-ct-emphasis="true" data-ct-emphasis-lasts="step" data-ct-speed="35" data-ct-pause="1500" data-ct-typed-style="" data-ct-typed-scope="chars" data-ct-typed-lasts="step" data-ct-fit="false" data-ct-align="left">
+<div class="ct-version">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
+<span id="cb11-2"><a href="" aria-label="2"></a></span>
+<span id="cb11-3"><a href="" aria-label="3"></a>st.slider(<span class="st">"Pick a number"</span>, <span class="dv">0</span>, <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="ct-version ct-hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="" aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
+<span id="cb12-2"><a href="" aria-label="2"></a></span>
+<span id="cb12-3"><a href="" aria-label="3"></a>chosen_value <span class="op">=</span> st.slider(<span class="st">"Pick a number"</span>, <span class="dv">0</span>, <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="ct-version ct-hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="" aria-label="1"></a><span class="im">import</span> streamlit <span class="im">as</span> st</span>
+<span id="cb13-2"><a href="" aria-label="2"></a></span>
+<span id="cb13-3"><a href="" aria-label="3"></a>chosen_value <span class="op">=</span> st.slider(<span class="st">"Pick a number"</span>, <span class="dv">0</span>, <span class="dv">10</span>)</span>
+<span id="cb13-4"><a href="" aria-label="4"></a></span>
+<span id="cb13-5"><a href="" aria-label="5"></a>st.write(<span class="ss">f"Chosen value: </span><span class="sc">{</span>chosen_value<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="fragment ct-step" data-ct-step="1">
+
+</div>
+<div class="fragment ct-step" data-ct-step="2">
+
+</div>
+</div>
+</section>
 <section id="embedded-streamlit" class="slide level2">
 <h2>Embedded Streamlit</h2>
-<iframe src="https://share.stlite.net/?embed=true#code=import%20micropip%0Aawait%20micropip.install%28%22plotly%22%29%0A%0Aimport%20streamlit%20as%20st%0Afrom%20plotly%20import%20express%20as%20px%0A%0Ast.title%28%22Sample%20App%22%29%0A%0Ast.slider%28%22Choose%20a%20number%20between%201%20and%2010%22%2C%20min_value%3D1%2C%20max_value%3D10%2C%20value%3D5%29%0A%0Ast.plotly_chart%28%0A%20%20%20%20px.scatter%28x%3D%5B1%2C2%2C3%5D%2C%20y%3D%5B2%2C3%2C4%5D%29%0A%29
+<button type="button" class="show-code-btn" data-code="## Embedded Streamlit
 
-" class="stlite"></iframe>
+```{stlite-python}
+import micropip
+await micropip.install(&quot;plotly&quot;)
+
+import streamlit as st
+from plotly import express as px
+
+st.title(&quot;Sample App&quot;)
+
+st.slider(&quot;Choose a number between 1 and 10&quot;, min_value=1, max_value=10, value=5)
+
+st.plotly_chart(
+    px.scatter(x=[1,2,3], y=[2,3,4])
+)
+```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<iframe data-stlite-src="https://share.stlite.net/?embed=true#code=import%20micropip%0Aawait%20micropip.install%28%22plotly%22%29%0A%0Aimport%20streamlit%20as%20st%0Afrom%20plotly%20import%20express%20as%20px%0A%0Ast.title%28%22Sample%20App%22%29%0A%0Ast.slider%28%22Choose%20a%20number%20between%201%20and%2010%22%2C%20min_value%3D1%2C%20max_value%3D10%2C%20value%3D5%29%0A%0Ast.plotly_chart%28%0A%20%20%20%20px.scatter%28x%3D%5B1%2C2%2C3%5D%2C%20y%3D%5B2%2C3%2C4%5D%29%0A%29" data-stlite-preload-ahead="1" data-stlite-keep-behind="0" data-stlite-max-height="675px" class="stlite"></iframe>
 </section></section>
 <section>
 <section id="layouts" class="title-slide slide level1 center">
@@ -4319,6 +4606,23 @@ if (outputEl) {{
 </section>
 <section id="col-layout-example" class="slide level2">
 <h2>2 col layout example</h2>
+<button type="button" class="show-code-btn" data-code="## 2 col layout example
+
+:::: {.columns}
+
+::: {.column width='50%'}
+
+Here is column 1
+
+:::
+
+::: {.column width='50%'}
+
+Here is column 2
+
+:::
+
+::::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <div class="columns">
 <div class="column" style="width:50%;">
 <p>Here is column 1</p>
@@ -4326,8 +4630,54 @@ if (outputEl) {{
 <p>Here is column 2</p>
 </div></div>
 </section>
+<section id="shrinking-text" class="slide level2">
+<h2>Shrinking text</h2>
+<button type="button" class="show-code-btn" data-code="## Shrinking text
+
+Wrap a block in a div with a `font-size` to shrink everything inside it, including lists and code.
+
+::: {style='font-size: 75%;'}
+This paragraph is at 75%, which is a good way to fit a longer explanation next to a plot or some code.
+:::
+
+Use a span for a short aside. [Like this one, at 65% and greyed out.]{style=&quot;color: lightgrey; font-size: 65%;&quot;}
+
+Add `{.smaller}` after a slide's title to shrink the whole slide (the next slide does this).
+
+::: {style='font-size: 35%;'}
+Very small text is fine for references students will look at after the session, e.g. [Quarto's guide to reveal.js slides](https://quarto.org/docs/presentations/revealjs/).
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<p>Wrap a block in a div with a <code>font-size</code> to shrink everything inside it, including lists and code.</p>
+<div style="font-size: 75%;">
+<p>This paragraph is at 75%, which is a good way to fit a longer explanation next to a plot or some code.</p>
+</div>
+<p>Use a span for a short aside. <span style="color: lightgrey; font-size: 65%;">Like this one, at 65% and greyed out.</span></p>
+<p>Add <code>{.smaller}</code> after a slide’s title to shrink the whole slide (the next slide does this).</p>
+<div style="font-size: 35%;">
+<p>Very small text is fine for references students will look at after the session, e.g.&nbsp;<a href="https://quarto.org/docs/presentations/revealjs/">Quarto’s guide to reveal.js slides</a>.</p>
+</div>
+</section>
+<section id="shrinking-text---things-to-watch" class="slide level2 smaller">
+<h2>Shrinking text - things to watch</h2>
+<ul>
+<li><strong>Keep text students need during the session readable.</strong> Tasks, key points and code they’ll type should stay close to full size, as students may be watching your shared screen in a small window. Tiny text is best kept for references they’ll explore afterwards in the published deck.</li>
+<li><strong>Sizes multiply when you nest them.</strong> A 65% span inside a 70% div comes out at about 45%.</li>
+<li><strong>Value boxes ignore a wrapping div.</strong> Their text is sized in <code>rem</code>, so set the box’s own <code>font-size</code> attribute instead.</li>
+<li><strong>Shrinking is a cue to split.</strong> If you’re shrinking the main content just to fit it on, it may work better as two slides.</li>
+</ul>
+</section>
 <section id="incremental-list-reveal" class="slide level2">
 <h2>Incremental list reveal</h2>
+<button type="button" class="show-code-btn" data-code="## Incremental list reveal
+
+This will be on the screen at the start.
+
+:::{.incremental}
+
+- Here's bullet point 1
+- Here's bullet point 2
+
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <p>This will be on the screen at the start.</p>
 <ul>
 <li class="fragment">Here’s bullet point 1</li>
@@ -4336,6 +4686,23 @@ if (outputEl) {{
 </section>
 <section id="fragments" class="slide level2">
 <h2>Fragments</h2>
+<button type="button" class="show-code-btn" data-code="## Fragments
+
+This will be on the screen at the start.
+
+:::{.fragment}
+
+This won't appear until you press a button.
+
+:::
+
+:::{.fragment}
+
+Then this will appear when you're ready.
+
+![](assets/hsma_logo.png)
+
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <p>This will be on the screen at the start.</p>
 <div class="fragment">
 <p>This won’t appear until you press a button.</p>
@@ -4347,25 +4714,58 @@ if (outputEl) {{
 </section>
 <section id="simple-boxes-1" class="slide level2">
 <h2>Simple boxes 1</h2>
-<div class="value-box bg-amber" style="--vb-width:80%; --vb-min-height:100px; --vb-padding:1.5rem; --vb-text-align:left; --vb-justify-content:center; "><div class="vb-content" style=""><div class="details" style="font-size:1.25rem; color:black; ">
+<button type="button" class="show-code-btn" data-code="## Simple boxes 1
+
+::: {.value-box color=&quot;bg-amber&quot; font-color=&quot;black&quot; font-size=&quot;1.25rem&quot;}
+
+**Value boxes**
+
+A simple value box can help convey points, especially when combined with fragments.
+
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="value-box bg-amber" style=""><div class="vb-content" style=""><div class="details" style="font-size:1.25rem; color:black; ">
 <p><strong>Value boxes</strong></p>
 <p>A simple value box can help convey points, especially when combined with fragments.</p>
 </div></div></div>
 </section>
-<section id="complex-icon-box-layouts-with-index-parameter" class="slide level2">
-<h2>Complex icon box layouts with index parameter</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="left-column">Left Column</h3>
-<div class="value-box bg-blue fragment fade-in-then-semi-out" style="--vb-width:80%; --vb-min-height:100px; --vb-padding:1.5rem; --vb-text-align:left; --vb-justify-content:center; " data-fragment-index="2"><div class="vb-content" style=""><div class="details" style="color:white; ">
-<p>This appears SECOND (Index 2)</p>
-</div></div></div>
-</div><div class="column" style="width:50%;">
-<h3 id="right-column">Right Column</h3>
-<div class="value-box bg-blue fragment fade-in-then-semi-out" style="--vb-width:80%; --vb-min-height:100px; --vb-padding:1.5rem; --vb-text-align:left; --vb-justify-content:center; " data-fragment-index="1"><div class="vb-content" style=""><div class="details" style="color:white; ">
-<p>This appears FIRST (Index 1)</p>
-</div></div></div>
-</div></div>
+<section id="building-up-an-image" class="slide level2">
+<h2>Building up an image</h2>
+<p><code>.r-stack</code> places its contents on top of each other. Make the second image a fragment and it appears over the first on the next click, which is handy for revealing annotations on a diagram or screenshot. Both images need the same dimensions to line up.</p>
+<button type="button" class="show-code-btn" data-code="::: {.r-stack}
+![](diagrams/sample_diagram.drawio.svg){height=300 fig-alt=&quot;A simple process diagram&quot;}
+
+![](diagrams/sample_diagram_annotated.drawio.svg){.fragment height=300 fig-alt=&quot;The same diagram with its middle step circled&quot;}
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="r-stack">
+<p><img data-src="diagrams/sample_diagram.drawio.svg" alt="A simple process diagram" height="300"></p>
+<p><img data-src="diagrams/sample_diagram_annotated.drawio.svg" class="fragment" alt="The same diagram with its middle step circled" height="300"></p>
+</div>
+</section>
+<section id="click-to-enlarge" class="slide level2">
+<h2>Click to enlarge</h2>
+<p>Add <code>.lightbox</code> to an image and clicking it opens it full screen. Use this for detailed screenshots or GIFs you’ve had to shrink to fit on the slide. For a plot made by a code cell, use the <code>#| lightbox: true</code> cell option instead.</p>
+<button type="button" class="show-code-btn" data-code="![](assets/2025-06-25-16-29-01.png){.lightbox height=300 fig-alt=&quot;GitHub Pages settings, publishing from the docs folder of the main branch&quot;}" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<p><a href="assets/2025-06-25-16-29-01.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="assets/2025-06-25-16-29-01.png" alt="GitHub Pages settings, publishing from the docs folder of the main branch" height="300"></a></p>
+</section>
+<section id="embedding-a-website" class="slide level2">
+<h2>Embedding a website</h2>
+<p>An <code>&lt;iframe&gt;</code> puts a live, clickable website on the slide, so you can show documentation or a tool without leaving the deck.</p>
+<button type="button" class="show-code-btn" data-code="<iframe width=&quot;1100&quot; height=&quot;500&quot; src=&quot;https://hsma-tools.github.io/vidigi/&quot; title=&quot;vidigi documentation&quot;></iframe>" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<iframe width="1100" height="500" src="https://hsma-tools.github.io/vidigi/" title="vidigi documentation">
+</iframe>
+<aside class="notes">
+<p>Some sites refuse to be shown inside another page and will appear blank - GitHub Pages sites are fine. You need an internet connection when presenting, so keep a screenshot as a backup.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section></section>
 <section>
 <section id="other-features" class="title-slide slide level1 center">
@@ -4374,6 +4774,13 @@ if (outputEl) {{
 </section>
 <section id="speaker-notes" class="slide level2">
 <h2>Speaker notes</h2>
+<button type="button" class="show-code-btn" data-code="## Speaker notes
+
+There are some speaker notes on this slide - but you can't see them unless you're in speaker view!
+
+:::{.notes}
+Aha! I'm secret notes.
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <p>There are some speaker notes on this slide - but you can’t see them unless you’re in speaker view!</p>
 <aside class="notes">
 <p>Aha! I’m secret notes.</p>
@@ -4391,19 +4798,50 @@ if (outputEl) {{
 </section>
 <section id="no-box" class="slide level2 no-box">
 <h2>No box</h2>
+<button type="button" class="show-code-btn" data-code="## No box {.no-box}
+
+Use the {.no-box} syntax next to your slide title to remove the background grey box.
+
+This only works on second level slides - not # level slides." title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <p>Use the {.no-box} syntax next to your slide title to remove the background grey box.</p>
 <p>This only works on second level slides - not # level slides.</p>
 </section>
 <section id="simple-boxes-2" class="slide level2">
 <h2>Simple boxes 2</h2>
+<button type="button" class="show-code-btn" data-code="## Simple boxes 2
+
+::: {.fragment .fade-in-then-semi-out}
+
+::: {.value-box color=&quot;bg-light-blue&quot; font-color=&quot;black&quot; font-size=&quot;1.25rem&quot;}
+
+**Value boxes**
+
+A simple value box can help convey points, especially when combined with fragments.
+
+:::
+
+:::
+
+::: {.fragment}
+
+::: {.value-box color=&quot;bg-amber&quot; font-color=&quot;black&quot; font-size=&quot;1.25rem&quot;}
+
+**Value boxes**
+
+Like this!
+
+:::
+
+
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <div class="fragment fade-in-then-semi-out">
-<div class="value-box bg-light-blue" style="--vb-width:80%; --vb-min-height:100px; --vb-padding:1.5rem; --vb-text-align:left; --vb-justify-content:center; "><div class="vb-content" style=""><div class="details" style="font-size:1.25rem; color:black; ">
+<div class="value-box bg-light-blue" style=""><div class="vb-content" style=""><div class="details" style="font-size:1.25rem; color:black; ">
 <p><strong>Value boxes</strong></p>
 <p>A simple value box can help convey points, especially when combined with fragments.</p>
 </div></div></div>
 </div>
 <div class="fragment">
-<div class="value-box bg-amber" style="--vb-width:80%; --vb-min-height:100px; --vb-padding:1.5rem; --vb-text-align:left; --vb-justify-content:center; "><div class="vb-content" style=""><div class="details" style="font-size:1.25rem; color:black; ">
+<div class="value-box bg-amber" style=""><div class="vb-content" style=""><div class="details" style="font-size:1.25rem; color:black; ">
 <p><strong>Value boxes</strong></p>
 <p>Like this!</p>
 </div></div></div>
@@ -4411,34 +4849,171 @@ if (outputEl) {{
 </section>
 <section id="icon-boxes" class="slide level2">
 <h2>Icon boxes</h2>
-<div class="value-box bg-light-blue" style="--vb-width:60%; --vb-min-height:100px; --vb-padding:1.5rem; --vb-text-align:center; --vb-justify-content:center; "><i class="icon bi bi-arrow-down-up" style="font-size:3em; color:black; "></i><div class="vb-content" style=""><div class="details" style="color:black; ">
+<button type="button" class="show-code-btn" data-code="## Icon boxes
+
+::: {.value-box icon=&quot;bi-arrow-down-up&quot; color=&quot;bg-light-blue&quot; font-color=&quot;black&quot; icon-color=&quot;black&quot; width=&quot;60%&quot; align=&quot;center&quot;}
+And here's a more advanced type of box with an icon
+:::
+
+::: {.value-box value=&quot;Big text&quot; icon=&quot;bi-arrow-down-up&quot; color=&quot;bg-light-blue&quot; font-color=&quot;black&quot; icon-color=&quot;black&quot; width=&quot;60%&quot; align=&quot;center&quot; fragment=&quot;fade-in-then-out&quot;}
+And here's a more advanced type of box with an icon and a value
+:::
+
+::: {.value-box fragment=&quot;strike&quot; width=&quot;60%&quot; align=&quot;center&quot;}
+And one without an icon
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="value-box bg-light-blue" style="--vb-width:60%; --vb-text-align:center; --vb-icon-align:center; "><i class="icon bi bi-arrow-down-up" style="color:black; "></i><div class="vb-content" style=""><div class="details" style="color:black; ">
 <p>And here’s a more advanced type of box with an icon</p>
 </div></div></div>
-<div class="value-box bg-light-blue fragment fade-in-then-out" style="--vb-width:60%; --vb-min-height:100px; --vb-padding:1.5rem; --vb-text-align:center; --vb-justify-content:center; "><i class="icon bi bi-arrow-down-up" style="font-size:3em; color:black; "></i><div class="vb-content" style=""><div class="value" style="font-size:2.2rem; color:black; ">Big text</div><div class="details" style="color:black; ">
+<div class="value-box bg-light-blue fragment fade-in-then-out" style="--vb-width:60%; --vb-text-align:center; --vb-icon-align:center; "><i class="icon bi bi-arrow-down-up" style="color:black; "></i><div class="vb-content" style=""><div class="value" style="color:black; ">Big text</div><div class="details" style="color:black; ">
 <p>And here’s a more advanced type of box with an icon and a value</p>
 </div></div></div>
-<div class="value-box bg-blue fragment strike" style="--vb-width:60%; --vb-min-height:100px; --vb-padding:1.5rem; --vb-text-align:center; --vb-justify-content:center; "><div class="vb-content" style=""><div class="details" style="color:white; ">
+<div class="value-box bg-blue fragment strike" style="--vb-width:60%; --vb-text-align:center; --vb-icon-align:center; "><div class="vb-content" style=""><div class="details" style="">
 <p>And one without an icon</p>
 </div></div></div>
 </section>
-<section id="complex-icon-box-layouts-with-index-parameter-1" class="slide level2">
+<section id="complex-icon-box-layouts-with-index-parameter" class="slide level2">
 <h2>Complex icon box layouts with index parameter</h2>
+<button type="button" class="show-code-btn" data-code="## Complex icon box layouts with index parameter
+
+:::: {.columns}
+
+::: {.column width=&quot;50%&quot;}
+### Left Column
+::: {.value-box fragment=&quot;true&quot; index=&quot;2&quot;}
+This appears SECOND (Index 2)
+:::
+:::
+
+::: {.column width=&quot;50%&quot;}
+### Right Column
+::: {.value-box fragment=&quot;true&quot; index=&quot;1&quot;}
+This appears FIRST (Index 1)
+:::
+:::
+
+::::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <div class="columns">
 <div class="column" style="width:50%;">
-<h3 id="left-column-1">Left Column</h3>
-<div class="value-box bg-blue fragment fade-in-then-semi-out" style="--vb-width:80%; --vb-min-height:100px; --vb-padding:1.5rem; --vb-text-align:left; --vb-justify-content:center; " data-fragment-index="2"><div class="vb-content" style=""><div class="details" style="color:white; ">
+<h3 id="left-column">Left Column</h3>
+<div class="value-box bg-blue fragment fade-in-then-semi-out" style="" data-fragment-index="2"><div class="vb-content" style=""><div class="details" style="">
 <p>This appears SECOND (Index 2)</p>
 </div></div></div>
 </div><div class="column" style="width:50%;">
-<h3 id="right-column-1">Right Column</h3>
-<div class="value-box bg-blue fragment fade-in-then-semi-out" style="--vb-width:80%; --vb-min-height:100px; --vb-padding:1.5rem; --vb-text-align:left; --vb-justify-content:center; " data-fragment-index="1"><div class="vb-content" style=""><div class="details" style="color:white; ">
+<h3 id="right-column">Right Column</h3>
+<div class="value-box bg-blue fragment fade-in-then-semi-out" style="" data-fragment-index="1"><div class="vb-content" style=""><div class="details" style="">
 <p>This appears FIRST (Index 1)</p>
 </div></div></div>
 </div></div>
 </section>
+<section id="rows-of-value-boxes" class="slide level2">
+<h2>Rows of value boxes</h2>
+<p>Wrap boxes in a <code>.value-box-row</code> to lay them out side by side at equal heights. Attributes set on the row (here <code>icon-position</code> and <code>align</code>) apply to every box in it, so each box only needs its own content.</p>
+<button type="button" class="show-code-btn" data-code=":::: {.value-box-row icon-position=&quot;top&quot; align=&quot;center&quot;}
+
+::: {.value-box value=&quot;Step 1&quot; icon=&quot;fa-solid fa-clipboard&quot; fragment=&quot;true&quot;}
+Collect the data
+:::
+
+::: {.value-box value=&quot;Step 2&quot; icon=&quot;fa-solid fa-gears&quot; fragment=&quot;true&quot;}
+Build the model
+:::
+
+::: {.value-box value=&quot;Step 3&quot; icon=&quot;fa-solid fa-chart-line&quot; fragment=&quot;true&quot;}
+Present the results
+:::
+
+::::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="value-box-row" style="">
+<div class="value-box bg-blue fragment fade-in-then-semi-out" style="--vb-text-align:center; --vb-icon-align:center; "><i class="icon fa-solid fa-clipboard" style=""></i><div class="vb-content" style=""><div class="value" style="">Step 1</div><div class="details" style="">
+<p>Collect the data</p>
+</div></div></div>
+<div class="value-box bg-blue fragment fade-in-then-semi-out" style="--vb-text-align:center; --vb-icon-align:center; "><i class="icon fa-solid fa-gears" style=""></i><div class="vb-content" style=""><div class="value" style="">Step 2</div><div class="details" style="">
+<p>Build the model</p>
+</div></div></div>
+<div class="value-box bg-blue fragment fade-in-then-semi-out" style="--vb-text-align:center; --vb-icon-align:center; "><i class="icon fa-solid fa-chart-line" style=""></i><div class="vb-content" style=""><div class="value" style="">Step 3</div><div class="details" style="">
+<p>Present the results</p>
+</div></div></div>
+</div>
+</section>
+<section id="tips-and-warnings" class="slide level2">
+<h2>Tips and warnings</h2>
+<p>Flag things with the same colour and icon each time, so students learn to spot them at a glance.</p>
+<button type="button" class="show-code-btn" data-code="::: {.value-box icon=&quot;fa-solid fa-lightbulb&quot; icon-position=&quot;left&quot; color=&quot;bg-green&quot; font-size=&quot;0.9rem&quot;}
+**Tip:** set a random seed, so you get the same results each time you run your model.
+:::
+
+::: {.value-box icon=&quot;fa-solid fa-triangle-exclamation&quot; icon-position=&quot;left&quot; color=&quot;bg-amber&quot; font-size=&quot;0.9rem&quot; fragment=&quot;fade-in&quot;}
+**Watch out:** changing the warm-up period changes every result that comes after it.
+:::
+
+::: {.value-box icon=&quot;fa-solid fa-triangle-exclamation&quot; icon-position=&quot;left&quot; color=&quot;bg-red&quot; font-size=&quot;0.9rem&quot; fragment=&quot;fade-in&quot;}
+**Never** commit patient-identifiable data to GitHub.
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="value-box vb-icon-left bg-green" style=""><i class="icon fa-solid fa-lightbulb" style=""></i><div class="vb-content" style=""><div class="details" style="font-size:0.9rem; ">
+<p><strong>Tip:</strong> set a random seed, so you get the same results each time you run your model.</p>
+</div></div></div>
+<div class="value-box vb-icon-left bg-amber fragment fade-in" style=""><i class="icon fa-solid fa-triangle-exclamation" style=""></i><div class="vb-content" style=""><div class="details" style="font-size:0.9rem; ">
+<p><strong>Watch out:</strong> changing the warm-up period changes every result that comes after it.</p>
+</div></div></div>
+<div class="value-box vb-icon-left bg-red fragment fade-in" style=""><i class="icon fa-solid fa-triangle-exclamation" style=""></i><div class="vb-content" style=""><div class="details" style="font-size:0.9rem; ">
+<p><strong>Never</strong> commit patient-identifiable data to GitHub.</p>
+</div></div></div>
+</section>
+<section id="centring-a-key-message" class="slide level2">
+<h2>Centring a key message</h2>
+<p>Value boxes sit on the left of the slide by default (<code>align</code> only centres the text inside them). To centre the box itself, wrap it in a <code>.centred</code> div.</p>
+<button type="button" class="show-code-btn" data-code=":::: {.centred}
+
+::: {.value-box align=&quot;center&quot; width=&quot;60%&quot; font-size=&quot;2rem&quot;}
+**One big takeaway**
+:::
+
+::::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="centred">
+<div class="value-box bg-blue" style="--vb-width:60%; --vb-text-align:center; --vb-icon-align:center; "><div class="vb-content" style=""><div class="details" style="font-size:2rem; ">
+<p><strong>One big takeaway</strong></p>
+</div></div></div>
+</div>
+</section>
+<section id="link-boxes" class="slide level2">
+<h2>Link boxes</h2>
+<p>Give a value box an <code>href</code> and the whole box becomes a link, which works well for a “further reading” slide. <code>target="_blank"</code> on the row opens every link in a new tab, so the deck stays open. <code>columns="3"</code> keeps the row at most three boxes wide.</p>
+<button type="button" class="show-code-btn" data-code=":::: {.value-box-row columns=&quot;3&quot; icon-position=&quot;top&quot; align=&quot;center&quot; target=&quot;_blank&quot;}
+
+::: {.value-box href=&quot;https://hsma.co.uk&quot; icon=&quot;fa-solid fa-house&quot;}
+The HSMA programme website
+:::
+
+::: {.value-box href=&quot;https://github.com/hsma-programme&quot; icon=&quot;fa-brands fa-github&quot;}
+HSMA on GitHub
+:::
+
+::: {.value-box href=&quot;https://quarto.org/docs/presentations/revealjs/&quot; icon=&quot;fa-solid fa-book&quot;}
+Quarto's guide to reveal.js slides
+:::
+
+::::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="value-box-row vb-row-grid" style="--vb-row-columns:3; ">
+<a href="https://hsma.co.uk" target="_blank" data-preview-link="false" rel="noopener noreferrer" class="value-box bg-blue" style="--vb-text-align:center; --vb-icon-align:center; "><i class="icon fa-solid fa-house" style=""></i><div class="vb-content" style=""><div class="details" style="">
+<p>The HSMA programme website</p>
+</div></div></a>
+<a href="https://github.com/hsma-programme" target="_blank" data-preview-link="false" rel="noopener noreferrer" class="value-box bg-blue" style="--vb-text-align:center; --vb-icon-align:center; "><i class="icon fa-brands fa-github" style=""></i><div class="vb-content" style=""><div class="details" style="">
+<p>HSMA on GitHub</p>
+</div></div></a>
+<a href="https://quarto.org/docs/presentations/revealjs/" target="_blank" data-preview-link="false" rel="noopener noreferrer" class="value-box bg-blue" style="--vb-text-align:center; --vb-icon-align:center; "><i class="icon fa-solid fa-book" style=""></i><div class="vb-content" style=""><div class="details" style="">
+<p>Quarto’s guide to reveal.js slides</p>
+</div></div></a>
+</div>
+</section>
 <section id="fade-in-then-out-lists" class="slide level2">
 <h2>Fade-in-then-out-lists</h2>
 <p>You can use the {.focus-list} div to auto fade in and out as you move through a list</p>
+<button type="button" class="show-code-btn" data-code="::: {.focus-list}
+* First important point
+* Second important point (previous one dims!)
+* Third important point
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <div class="focus-list">
 <ul>
 <li><div class="fragment">
@@ -4456,6 +5031,14 @@ Third important point
 <section id="fade-in-then-out-lists-1" class="slide level2">
 <h2>Fade-in-then-out-lists</h2>
 <p>This works with indented lists too</p>
+<button type="button" class="show-code-btn" data-code="::: {.focus-list}
+* First important point
+  * And a sub-point on that matter
+* Second important point (previous one dims!)
+  * And a sub-point on that matter
+    * ... and a really nested point
+* Third important point
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <div class="focus-list">
 <ul>
 <li><div class="fragment">
@@ -4485,13 +5068,53 @@ Third important point
 </ul>
 </div>
 </section>
+<section id="fade-in-then-out-lists-2" class="slide level2">
+<h2>Fade-in-then-out-lists</h2>
+<p>And with numbered lists, where the numbers dim along with their points</p>
+<button type="button" class="show-code-btn" data-code="::: {.focus-list}
+1. Arrivals join the queue
+2. A nurse becomes free
+3. The patient at the front is seen
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="focus-list">
+<ol type="1">
+<li><div class="fragment" data-marker="1.">
+Arrivals join the queue
+</div></li>
+<li><div class="fragment" data-marker="2.">
+A nurse becomes free
+</div></li>
+<li><div class="fragment" data-marker="3.">
+The patient at the front is seen
+</div></li>
+</ol>
+</div>
+</section>
 <section id="code-focus" class="slide level2">
 <h2>Code focus</h2>
+<button type="button" class="show-code-btn" data-code="## Code focus
+
+Using reunings code focus extension, we can highlight different parts of a code example.
+
+```{python}
+#| eval: false
+answer = &quot;42&quot;
+question = &quot;What is the answer to life, the universe, and everything?&quot;
+print(f&quot;Question: '{question}'\n Answer: '{answer}'&quot;)
+```
+
+::: {.fragment .current-only data-code-focus=&quot;1&quot;}
+When this fragment is shown, the first line of code will have the `focus` class added to it and it gets highlighted.
+:::
+
+::: {.fragment .current-only data-code-focus=&quot;3&quot;}
+Then this line when we move through
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <p>Using reunings code focus extension, we can highlight different parts of a code example.</p>
-<div id="f20bcc36" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="" aria-label="1"></a>answer <span class="op">=</span> <span class="st">"42"</span></span>
-<span id="cb6-2"><a href="" aria-label="2"></a>question <span class="op">=</span> <span class="st">"What is the answer to life, the universe, and everything?"</span></span>
-<span id="cb6-3"><a href="" aria-label="3"></a><span class="bu">print</span>(<span class="ss">f"Question: '</span><span class="sc">{</span>question<span class="sc">}</span><span class="ss">'</span><span class="ch">\n</span><span class="ss"> Answer: '</span><span class="sc">{</span>answer<span class="sc">}</span><span class="ss">'"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="9b1ac9f7" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="" aria-label="1"></a>answer <span class="op">=</span> <span class="st">"42"</span></span>
+<span id="cb14-2"><a href="" aria-label="2"></a>question <span class="op">=</span> <span class="st">"What is the answer to life, the universe, and everything?"</span></span>
+<span id="cb14-3"><a href="" aria-label="3"></a><span class="bu">print</span>(<span class="ss">f"Question: '</span><span class="sc">{</span>question<span class="sc">}</span><span class="ss">'</span><span class="ch">\n</span><span class="ss"> Answer: '</span><span class="sc">{</span>answer<span class="sc">}</span><span class="ss">'"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="fragment current-only" data-code-focus="1">
 <p>When this fragment is shown, the first line of code will have the <code>focus</code> class added to it and it gets highlighted.</p>
@@ -4502,6 +5125,16 @@ Third important point
 </section>
 <section id="live-code-example" class="slide level2">
 <h2>Live code example</h2>
+<button type="button" class="show-code-btn" data-code="## Live code example
+
+```{pyodide}
+import matplotlib.pyplot as plt
+import numpy as np
+
+x = np.random.normal(170, 10, 250)
+plt.hist(x)
+plt.show()
+```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <div>
 <div id="pyodide-1" class="exercise-cell">
 
@@ -4510,6 +5143,18 @@ Third important point
 eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IG1hdHBsb3RsaWIucHlwbG90IGFzIHBsdFxuaW1wb3J0IG51bXB5IGFzIG5wXG5cbnggPSBucC5yYW5kb20ubm9ybWFsKDE3MCwgMTAsIDI1MClcbnBsdC5oaXN0KHgpXG5wbHQuc2hvdygpIn0=
 </script>
 </div>
+</section>
+<section id="python-scratchpad" class="slide level2">
+<h2>Python scratchpad</h2>
+<p>Press <strong>Y</strong> at any point in the deck to bring up a Python window over the slides for a quick demonstration, then press <strong>Esc</strong> to dismiss it.</p>
+<p>Or add <code>.pyodide-try</code> to a Python code block for a button that opens the window with that code ready to run:</p>
+<button type="button" class="show-code-btn" data-code="```{.python .pyodide-try show-code=&quot;true&quot;}
+waits = [12, 45, 7, 30]
+print(f&quot;Mean wait: {sum(waits) / len(waits)} minutes&quot;)
+```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource python no-pyodide-try number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="" aria-label="1"></a>waits <span class="op">=</span> [<span class="dv">12</span>, <span class="dv">45</span>, <span class="dv">7</span>, <span class="dv">30</span>]</span>
+<span id="cb15-2"><a href="" aria-label="2"></a><span class="bu">print</span>(<span class="ss">f"Mean wait: </span><span class="sc">{</span><span class="bu">sum</span>(waits) <span class="op">/</span> <span class="bu">len</span>(waits)<span class="sc">}</span><span class="ss"> minutes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="pyodide-popup-try-wrap"><button type="button" class="pyodide-popup-try" data-snippet="1">Try it</button><script type="application/json" id="pyodide-popup-snippet-1">{"autorun":false,"code":"waits = [12, 45, 7, 30]\nprint(f\"Mean wait: {sum(waits) / len(waits)} minutes\")"}</script></div>
 </section>
 <section id="custom-title-slide-layout" class="slide level2">
 <h2>Custom title slide layout</h2>
@@ -4546,13 +5191,112 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IG1hdHBsb3RsaWIu
 <section id="custom-title-slide---escape-hatch" class="slide level2">
 <h2>Custom Title Slide - Escape hatch</h2>
 <p>If a deck needs a hand-built title slide instead of the generated one, add <code>data-visibility: hidden</code> to <code>title-slide-attributes</code> to hide the generated slide, then reuse the same styling on a normal slide with the <code>.hsma-title</code> class and the <code>.hsma-ts-*</code> slot classes shown below:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="" aria-label="1"></a>::: {.hsma-title}</span>
-<span id="cb7-2"><a href="" aria-label="2"></a></span>
-<span id="cb7-3"><a href="" aria-label="3"></a>::: {.hsma-ts-text}</span>
-<span id="cb7-4"><a href="" aria-label="4"></a><span class="fu"># My Custom Title</span></span>
-<span id="cb7-5"><a href="" aria-label="5"></a>:::</span>
-<span id="cb7-6"><a href="" aria-label="6"></a></span>
-<span id="cb7-7"><a href="" aria-label="7"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="" aria-label="1"></a>::: {.hsma-title}</span>
+<span id="cb16-2"><a href="" aria-label="2"></a></span>
+<span id="cb16-3"><a href="" aria-label="3"></a>::: {.hsma-ts-text}</span>
+<span id="cb16-4"><a href="" aria-label="4"></a><span class="fu"># My Custom Title</span></span>
+<span id="cb16-5"><a href="" aria-label="5"></a>:::</span>
+<span id="cb16-6"><a href="" aria-label="6"></a></span>
+<span id="cb16-7"><a href="" aria-label="7"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section></section>
+<section>
+<section id="exercise-1" class="title-slide slide level1 center">
+<h1>Exercise 1</h1>
+
+</section>
+<section id="section" class="slide level2" data-menu-title="Exercise 1">
+<h2></h2>
+<button type="button" class="show-code-btn" data-code="## {.slide data-menu-title=&quot;Exercise 1&quot;}
+
+:::: {.columns}
+
+::: {.column width='60%'}
+::: {style='font-size: 75%;'}
+You will be working with the file `exercises/exercise_1.py`. This is a simple model with a single run - no Trial class yet.
+:::
+:::
+
+::: {.column width='30%'}
+::: {.value-box icon=&quot;fa-solid fa-clock&quot; icon-position=&quot;left&quot; icon-size=&quot;2em&quot; min-height=&quot;60px&quot; font-size=&quot;0.8rem&quot;}
+45 minutes <br>+ 10 minute break
+:::
+:::
+
+::::
+
+:::: {.columns}
+
+::: {.column width='60%'}
+::: {style='font-size: 70%;'}
+#### Part A
+1. Add a second resource to the model
+1. Record how long each patient waits [(store it on the patient object)]{style=&quot;color: lightgrey; font-size: 65%;&quot;}
+1. Print the mean wait across all patients
+1. Plot the distribution of waits [(a histogram is fine)]{style=&quot;color: lightgrey; font-size: 65%;&quot;}
+:::
+:::
+
+::: {.column width='40%'}
+::: {.fragment}
+::: {style='font-size: 65%; color: lightgrey;'}
+### Extensions
+
+- Halve the time between arrivals. What happens to the waits?
+- Try a different number of resources. How many do you need to keep the mean wait under 10 minutes?
+:::
+:::
+:::
+
+::::
+
+::: {.notes}
+How this slide is built: the `# Exercise 1` section header is the slide students see first. This slide has no title, which leaves more room for the tasks, but `data-menu-title` still gives it a name in the slide menu. The time box shows how long the exercise lasts, hints are greyed out next to the task they belong to, and the extensions appear on a click so they don't distract from the main tasks.
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div style="font-size: 75%;">
+<p>You will be working with the file <code>exercises/exercise_1.py</code>. This is a simple model with a single run - no Trial class yet.</p>
+</div>
+</div><div class="column" style="width:30%;">
+<div class="value-box vb-icon-left bg-blue" style="--vb-min-height:60px; "><i class="icon fa-solid fa-clock" style="font-size:2em; "></i><div class="vb-content" style=""><div class="details" style="font-size:0.8rem; ">
+<p>45 minutes <br>+ 10 minute break</p>
+</div></div></div>
+</div></div>
+<div class="columns">
+<div class="column" style="width:60%;">
+<section id="part-a" style="font-size: 70%;">
+<h4>Part A</h4>
+<ol type="1">
+<li>Add a second resource to the model</li>
+<li>Record how long each patient waits <span style="color: lightgrey; font-size: 65%;">(store it on the patient object)</span></li>
+<li>Print the mean wait across all patients</li>
+<li>Plot the distribution of waits <span style="color: lightgrey; font-size: 65%;">(a histogram is fine)</span></li>
+</ol>
+</section>
+</div><div class="column" style="width:40%;">
+<div class="fragment">
+<section id="extensions" style="font-size: 65%; color: lightgrey;">
+<h3>Extensions</h3>
+<ul>
+<li>Halve the time between arrivals. What happens to the waits?</li>
+<li>Try a different number of resources. How many do you need to keep the mean wait under 10 minutes?</li>
+</ul>
+</section>
+</div>
+</div></div>
+<aside class="notes">
+<p>How this slide is built: the <code># Exercise 1</code> section header is the slide students see first. This slide has no title, which leaves more room for the tasks, but <code>data-menu-title</code> still gives it a name in the slide menu. The time box shows how long the exercise lasts, hints are greyed out next to the task they belong to, and the extensions appear on a click so they don’t distract from the main tasks.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 
 <script type="pyodide-data">
 eyJvcHRpb25zIjp7ImVudiI6eyJQTE9UTFlfUkVOREVSRVIiOiJwbG90bHlfbWltZXR5cGUifSwiaW5kZXhVUkwiOiJodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvcHlvZGlkZS92MC4yOC4xL2Z1bGwvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsicHlvZGlkZV9odHRwIiwibWljcm9waXAiLCJpcHl0aG9uIl19fQ==
@@ -4601,7 +5345,6 @@ W10=
   <script src="slides_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
   <script src="slides_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
   <script src="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="slides_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
   <script src="slides_files/libs/revealjs/plugin/verticator/verticator.js"></script>
   <script src="slides_files/libs/revealjs/plugin/reveal-fullscreen/fullscreen.js"></script>
   <script src="slides_files/libs/revealjs/plugin/reveal-pointer/pointer.js"></script>
@@ -4609,6 +5352,8 @@ W10=
   <script src="slides_files/libs/revealjs/plugin/revealjs-a11y/a11y.js"></script>
   <script src="slides_files/libs/revealjs/plugin/reveal-js-tabset/tabset.js"></script>
   <script src="slides_files/libs/revealjs/plugin/reveal-codewindow/codewindow.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/reveal-deck-search/deck-search.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/reveal-gif-control/gif-control.js"></script>
   <script src="slides_files/libs/revealjs/plugin/quarto-support/support.js"></script>
   
 
@@ -4630,11 +5375,12 @@ W10=
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true,"numbers":true},
-'chalkboard': {"buttons":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true,"numbers":true},
 'verticator': {"themetag":"h1","color":"","inversecolor":"","skipuncounted":false,"clickable":true,"position":"auto","offset":"3vmin","autogenerate":true,"tooltip":false,"scale":1,"debug":true},
 'pointer': {"key":"q","color":"red","pointerSize":16,"alwaysVisible":false},
-'revealjs-a11y': {"high-contrast":false,"alt-text-warnings":false,"link-highlight":false,"slide-change-cue":{"visual":false,"audio":false}},
+'revealjs-a11y': {"high-contrast":false,"alt-text-warnings":false,"link-highlight":false,"slide-change-cue":{"visual":false,"audio":false},"menu":{"shortcut":"v"}},
+'deckSearch': {"notes":false},
+'gifControl': {"plays":"loop","replay-on-click":true},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -4808,7 +5554,7 @@ W10=
         },
 
         // reveal.js plugins
-        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, Verticator, RevealFullscreen, RevealPointer, RevealCodeFocus, RevealjsA11y, RevealJsTabset, RevealCodewindow, QuartoSupport,
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, Verticator, RevealFullscreen, RevealPointer, RevealCodeFocus, RevealjsA11y, RevealJsTabset, RevealCodewindow, RevealDeckSearch, RevealGifControl, QuartoSupport,
 
           RevealMath,
           RevealNotes,
@@ -5161,222 +5907,439 @@ W10=
     </script>
 
     <style>
+
     /* Declared here rather than in title-slide.scss: Quarto compiles the SCSS
+
        into slides_files/libs/..., so a relative url() there would point at the
+
        wrong folder. Here it resolves against the page itself. */
+
     @font-face {
+
       font-family: "HSMA Display";
+
       src: url("resources/fonts/HSMADisplay-Regular.woff2") format("woff2"),
+
            url("resources/fonts/HSMADisplay-Regular.ttf") format("truetype");
+
       font-display: block;
+
     }
+
     </style>
+
     <script>
+
     (function () {
+
       // Countdown timer: the title slide's `title-countdown:`, or one beside a
+
       // splash logo that has `countdown:` set (see title-slide.html). `true` = 10
+
       // minutes; a number is minutes (decimals fine); "m:ss" also works. It
+
       // starts the first time its slide is reached and then counts towards a
+
       // fixed end time, so it stays correct while you move around the deck.
+
       // Click to pause/resume, double-click to restart.
+
       var DEFAULT_MINUTES = 10;
 
+    
+
       function parseSeconds(value) {
+
         var mmss = /^(\d+):(\d{1,2})$/.exec(value);
+
         if (mmss) return Number(mmss[1]) * 60 + Number(mmss[2]);
+
         var minutes = parseFloat(value);
+
         return Math.round((minutes > 0 ? minutes : DEFAULT_MINUTES) * 60);
+
       }
+
+    
 
       function format(totalSeconds) {
+
         var h = Math.floor(totalSeconds / 3600);
+
         var m = Math.floor((totalSeconds % 3600) / 60);
+
         var s = totalSeconds % 60;
+
         var text = (h ? h + ":" + String(m).padStart(2, "0") : String(m)) +
+
           ":" + String(s).padStart(2, "0");
+
         return text.split("").map(function (c) {
+
           return c === ":" ? '<span class="hsma-countdown-sep">:</span>'
+
                            : "<span>" + c + "</span>";
+
         }).join("");
+
       }
+
+    
 
       function setUp(el) {
+
         var duration = parseSeconds(el.getAttribute("data-minutes"));
+
         var endTime = null, remainingWhenPaused = null, shown = null;
 
+    
+
         function remaining() {
+
           if (endTime === null) return duration;
+
           if (remainingWhenPaused !== null) return remainingWhenPaused;
+
           return Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+
         }
+
+    
 
         function render() {
+
           var left = remaining();
+
           if (left !== shown) {
+
             el.innerHTML = format(left);
+
             el.setAttribute("aria-label", "Starting in " + Math.ceil(left / 60) + " minutes");
+
             shown = left;
+
           }
+
           el.classList.toggle("is-done", left === 0);
+
           el.classList.toggle("is-paused", remainingWhenPaused !== null && left > 0);
+
         }
+
+    
 
         function restart() {
+
           endTime = Date.now() + duration * 1000;
+
           remainingWhenPaused = null;
+
           render();
+
         }
+
+    
 
         el.addEventListener("click", function () {
+
           if (endTime === null || remaining() === 0) return;
+
           if (remainingWhenPaused === null) {
+
             remainingWhenPaused = remaining();
+
           } else {
+
             endTime = Date.now() + remainingWhenPaused * 1000;
+
             remainingWhenPaused = null;
+
           }
+
           render();
+
         });
+
         el.addEventListener("dblclick", restart);
 
+    
+
         render();
+
         setInterval(render, 250);
 
+    
+
         return function startIfNotStarted() {
+
           if (endTime === null) restart();
+
         };
+
       }
+
+    
 
       var timers = [];
+
       document.querySelectorAll(".hsma-countdown").forEach(function (el) {
+
         timers.push({ el: el, start: setUp(el) });
+
       });
+
       if (!timers.length) return;
 
+    
+
       function startTimersOn(slide) {
+
         timers.forEach(function (t) {
+
           if (slide && slide.contains(t.el)) t.start();
+
         });
+
       }
+
+    
 
       function whenRevealReady(callback) {
+
         if (window.Reveal && typeof window.Reveal.on === "function") {
+
           callback(window.Reveal);
+
         } else {
+
           setTimeout(function () { whenRevealReady(callback); }, 50);
+
         }
+
       }
+
+    
 
       whenRevealReady(function (Reveal) {
+
         Reveal.on("ready", function (event) { startTimersOn(event.currentSlide); });
+
         Reveal.on("slidechanged", function (event) { startTimersOn(event.currentSlide); });
+
         // Deck already initialised (e.g. loaded straight onto the timer's slide)
+
         if (Reveal.isReady()) startTimersOn(Reveal.getCurrentSlide());
+
       });
+
     })();
+
     </script>
+
     <script>
+
     (function () {
+
       // reveal.js starts a `data-autoplay` YouTube embed by posting it a
+
       // "playVideo" command the moment its slide is shown. If the deck is loaded
+
       // (or refreshed) straight onto that slide, the YouTube player inside the
+
       // iframe isn't listening yet, so the command is lost and the video sits on
+
       // its thumbnail - and with the title slide's `no-controls` it can't even
+
       // be clicked. Arriving from another slide works, because by then the
+
       // player has long since loaded.
+
       //
+
       // Fix: keep asking each such player to report in (the "listening"
+
       // handshake YouTube's own iframe API uses). When one answers "onReady" and
+
       // its slide is the current one, send "playVideo" ourselves. Everything
+
       // else - pausing on leave, resuming on return - is still reveal.js's job.
+
       var frames = Array.prototype.slice.call(
+
         document.querySelectorAll('iframe[data-autoplay][src*="youtube.com/embed/"]')
+
       );
+
       if (!frames.length) return;
 
+    
+
       function send(frame, message) {
+
         if (frame.contentWindow) {
+
           frame.contentWindow.postMessage(JSON.stringify(message), "*");
+
         }
+
       }
+
+    
 
       function revealReady() {
+
         return !!(window.Reveal && window.Reveal.isReady && window.Reveal.isReady());
+
       }
+
+    
 
       // Players that have answered, but whose first play is still undecided
+
       // because reveal.js wasn't ready to say which slide is current.
+
       var waiting = frames.slice();
+
       var readyBeforeReveal = [];
 
+    
+
       // Frames we've just started, whose fade-in restarts once actually playing
+
       var awaitingPlayback = [];
 
+    
+
       function playIfCurrent(frame) {
+
         if (window.Reveal.getCurrentSlide().contains(frame)) {
+
           send(frame, { event: "command", func: "playVideo", args: "" });
+
           restartFadeIn(frame);
+
           awaitingPlayback.push(frame);
+
         }
+
       }
+
+    
 
       // With `no-controls`, title-slide.scss keeps the embed invisible for its
+
       // first 3.5s on the slide, covering YouTube's start-up overlay. That clock
+
       // starts when the slide appears - but here playback starts later, once the
+
       // player has loaded and buffered. So restart the fade when we ask it to
+
       // play (hiding the buffering), and again when it reports it's playing,
+
       // since the overlay lasts ~3s from then. (No-op without the fade.)
+
       function restartFadeIn(frame) {
+
         frame.style.animation = "none";
+
         void frame.offsetWidth; // force a style flush so the animation restarts
+
         frame.style.animation = "";
+
       }
 
+    
+
       window.addEventListener("message", function (event) {
+
         if (!/^https:\/\/www\.youtube\.com$/.test(event.origin)) return;
+
         var data;
+
         try { data = JSON.parse(event.data); } catch (e) { return; }
+
         if (data && data.info && data.info.playerState === 1) { // 1 = playing
+
           awaitingPlayback = awaitingPlayback.filter(function (frame) {
+
             if (frame.contentWindow !== event.source) return true;
+
             restartFadeIn(frame);
+
             return false;
+
           });
+
         }
+
         if (!data || data.event !== "onReady") return;
+
         waiting = waiting.filter(function (frame) {
+
           if (frame.contentWindow !== event.source) return true;
+
           if (revealReady()) playIfCurrent(frame);
+
           else readyBeforeReveal.push(frame);
+
           return false;
+
         });
+
       });
 
+    
+
       (function whenRevealLoaded() {
+
         if (window.Reveal && typeof window.Reveal.on === "function") {
+
           window.Reveal.on("ready", function () {
+
             readyBeforeReveal.forEach(playIfCurrent);
+
             readyBeforeReveal = [];
+
           });
+
         } else {
+
           setTimeout(whenRevealLoaded, 50);
+
         }
+
       })();
 
+    
+
       // Ask until every player has answered (YouTube's API polls the same way);
+
       // give up after 30s so a blocked/offline embed doesn't poll forever.
+
       var started = Date.now();
+
       var poll = setInterval(function () {
+
         if (!waiting.length || Date.now() - started > 30000) {
+
           clearInterval(poll);
+
           return;
+
         }
+
         waiting.forEach(function (frame) {
+
           send(frame, { event: "listening", id: 1, channel: "widget" });
+
         });
+
       }, 250);
+
     })();
+
     </script>
+
     <script type="text/javascript">
     (function () {
       // ---------------------------------------------------------------------------
@@ -5529,9 +6492,9 @@ W10=
         return { entries: parseStep(payload), transition: null };
       }
 
-      // parseSpec → { steps, inlineStyles, presets, transition }
+      // parseSpec → { steps, inlineStyles, presets, transition, follow }
       function parseSpec(spec) {
-        const empty = { steps: [], inlineStyles: {}, presets: null, transition: null };
+        const empty = { steps: [], inlineStyles: {}, presets: null, transition: null, follow: null };
         if (!spec) return empty;
         const trimmed = spec.trim();
         if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
@@ -5546,12 +6509,13 @@ W10=
               : Array.isArray(presetRaw) ? presetRaw
               : [presetRaw];
             const transition = parsed.transition || null;
+            const follow = parsed.follow != null ? String(parsed.follow) : null;
             const stepsRaw = parsed.steps || parsed.items;
             if (Array.isArray(stepsRaw)) {
-              return { steps: stepsRaw.map(parseYamlStep), inlineStyles, presets, transition };
+              return { steps: stepsRaw.map(parseYamlStep), inlineStyles, presets, transition, follow };
             }
-            const { styles, preset, transition: _t, ...rest } = parsed;
-            return { steps: [parseYamlStep(rest)], inlineStyles, presets, transition };
+            const { styles, preset, transition: _t, follow: _f, ...rest } = parsed;
+            return { steps: [parseYamlStep(rest)], inlineStyles, presets, transition, follow };
           } catch (e) {
             reportError("invalid JSON spec: " + e.message);
             return empty;
@@ -5764,7 +6728,7 @@ W10=
         applyEntries(lines, step.entries, resolve);
       }
 
-      function applyProgressive(preEl, codeEl, steps, resolve) {
+      function applyProgressive(preEl, codeEl, steps, resolve, follow) {
         const lines = getLineEls(codeEl);
 
         const allTouched = { classes: new Set(), props: new Set() };
@@ -5811,7 +6775,34 @@ W10=
           applyEntries(lines, step.entries, resolve);
         };
 
+        // Fork addition: fragment-toggle support. While a reader has switched
+        // steps off (`fragments: false`), reveal.js marks every fragment visible
+        // but fires no fragment events, so the step is worked out from the DOM and
+        // the block shows every step merged. It shows the last step instead if the
+        // block sets `code-line-style-static="last"`, or if it uses presence styles
+        // (enter / exit) and doesn't set `"merged"`: those describe changes over
+        // time, and merging them hides lines the slide ends up showing.
+        const stepsOff = () => !!window.Reveal && window.Reveal.getConfig().fragments === false;
+        const explicitStatic = readAttr(preEl, "code-line-style-static"); // null unless set
+        const showLast = explicitStatic === "last" || (presenceLines.size > 0 && explicitStatic !== "merged");
+        const applyFinished = () => {
+          if (showLast) return applyStep(steps.length - 1);
+          clearAll(lines, totalTouched, container);
+          applyEntries(lines, steps.flatMap((s) => s.entries), resolve);
+        };
+        const show = (n) => (stepsOff() ? applyFinished() : applyStep(n));
+
         applyStep(0);
+
+        // Follow mode: let other fragments on the slide drive the steps instead
+        // of the block's own hidden fragments, so code steps can be in sync with
+        // e.g. bullets in another column.
+        const slide = follow ? preEl.closest("section") : null;
+        if (slide) {
+          followFragments(slide, follow, steps.length, show);
+          return;
+        }
+        if (follow) reportError("code-line-style-follow needs the block to be on a revealjs slide");
 
         for (let i = 1; i < steps.length; i++) {
           const frag = document.createElement("span");
@@ -5822,15 +6813,59 @@ W10=
         }
 
         if (window.Reveal) {
+          // Count the visible step markers rather than reading the event's own
+          // fragment: reveal can show or hide several in one event, and
+          // fragment-toggle changes them without any event at all.
+          const section = preEl.closest("section");
+          const refresh = () => show(preEl.querySelectorAll(".cs-step.visible").length);
           const handler = (e) => {
-            if (!preEl.contains(e.fragment)) return;
-            const idx = parseInt(e.fragment.getAttribute("data-cs-step") || "0", 10);
-            if (e.type === "fragmentshown") applyStep(idx);
-            if (e.type === "fragmenthidden") applyStep(idx - 1);
+            if ((e.fragments || [e.fragment]).some((f) => f && preEl.contains(f))) refresh();
           };
           window.Reveal.on("fragmentshown", handler);
           window.Reveal.on("fragmenthidden", handler);
+          window.Reveal.on("fragmentstoggled", refresh);
+          window.Reveal.on("slidechanged", () => {
+            if (window.Reveal.getCurrentSlide() === section) refresh();
+          });
+          refresh();
         }
+      }
+
+      // Show step N when N of the slide's fragments matching `selector` are
+      // visible. Counting visible fragments, rather than reading the event's own
+      // fragment, keeps the step right when reveal shows or hides several at
+      // once (jumping to a slide, or coming back to it with everything shown).
+      function followFragments(slide, selector, stepCount, show) {
+        let targets;
+        try {
+          targets = slide.querySelectorAll(selector);
+        } catch (e) {
+          reportError("invalid code-line-style-follow selector: " + selector);
+          return;
+        }
+        if (targets.length === 0) {
+          reportError("code-line-style-follow matched no elements: " + selector);
+        }
+
+        const sync = () => {
+          const n = Array.from(slide.querySelectorAll(selector))
+            .filter((el) => el.classList.contains("visible")).length;
+          show(Math.min(n, stepCount - 1));
+        };
+
+        if (window.Reveal) {
+          const onFragment = (e) => {
+            if ((e.fragments || [e.fragment]).some((f) => f && slide.contains(f))) sync();
+          };
+          window.Reveal.on("fragmentshown", onFragment);
+          window.Reveal.on("fragmenthidden", onFragment);
+          // Fork addition: fragment-toggle support (see applyProgressive).
+          window.Reveal.on("fragmentstoggled", sync);
+          window.Reveal.on("slidechanged", () => {
+            if (window.Reveal.getCurrentSlide() === slide) sync();
+          });
+        }
+        sync();
       }
 
       // ---------------------------------------------------------------------------
@@ -5876,7 +6911,8 @@ W10=
           currentBlock = preEl.closest("div.sourceCode") || preEl;
           const spec = getSpec(preEl);
           if (!spec) { currentBlock = null; return; }
-          const { steps, inlineStyles, presets, transition } = parseSpec(spec);
+          const { steps, inlineStyles, presets, transition, follow: specFollow } = parseSpec(spec);
+          const follow = specFollow || readAttr(preEl, "code-line-style-follow");
           if (steps.length === 0) { currentBlock = null; return; }
           const presetNames = presets || getPresets(preEl);
           const resolve = makeResolver(presetNames, inlineStyles);
@@ -5888,7 +6924,7 @@ W10=
           if (steps.length === 1) {
             applyStatic(codeEl, steps[0], resolve);
           } else if (window.Reveal) {
-            applyProgressive(preEl, codeEl, steps, resolve);
+            applyProgressive(preEl, codeEl, steps, resolve, follow);
           } else {
             // No Reveal → no fragments. Pick a static collapse strategy.
             const mode = getStaticMode(preEl);
@@ -5911,6 +6947,42 @@ W10=
       }
     })();
     </script>
+    <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
     
 
+<script src="slides_files/libs/quarto-contrib/code-typewriter-0.7.0/code-typewriter.js"></script>
+<script src="slides_files/libs/quarto-contrib/pyodide-popup-0.3.0/codemirror.js"></script>
+<script src="slides_files/libs/quarto-contrib/pyodide-popup-0.3.0/pyodide-popup.js"></script>
+<script src="slides_files/libs/quarto-contrib/fragment-toggle-0.1.0/fragment-toggle.js"></script>
 </body></html>
