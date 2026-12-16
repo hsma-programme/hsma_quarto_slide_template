@@ -4123,6 +4123,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
   <script>window.PyodidePopupConfig = {"button":true,"fontSize":20,"key":"y","menu":true,"preload":false,"pyodideVersion":"314.0.8","tryAll":false};</script>
+  <script>window.PyodidePopupSetup = [{"code":"import pandas as pd","group":"waits"}];</script>
   <script>window.FragmentToggleConfig = {"key":"a","remember":true,"menu":true};</script>
 </head>
 <body class="quarto-dark">
@@ -4247,6 +4248,15 @@ To add the button to your own slides:
 <p>Link straight to the all-steps version from a course page by adding <code>?fragments=false</code> to the deck’s URL:</p>
 <button type="button" class="show-code-btn" data-code="[Slides](index.html) · [Slides with all steps shown](index.html?fragments=false)" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <p><a href="index.html">Slides</a> · <a href="index.html?fragments=false">Slides with all steps shown</a></p>
+</section>
+<section id="showing-all-steps---things-to-watch" class="slide level2 smaller">
+<h2>Showing all steps - things to watch</h2>
+<ul>
+<li><strong>Check each slide still makes sense when it’s complete.</strong> With steps off, a slide shows everything at once, including an answer you reveal on a click. If an exercise’s answer should stay hidden until the session, keep it on its own slide.</li>
+<li><strong>Fragments that disappear again stay hidden.</strong> <code>fade-out</code>, <code>current-visible</code> and the code focus slide’s <code>.current-only</code> fragments are hidden, as they would be at the end of the slide, so don’t put anything students need to keep in them.</li>
+<li><strong>Code steps are merged.</strong> A <code>code-line-style</code> block with several steps highlights every step’s lines at once, and a typewriter block shows its final version, with its captions as a numbered list.</li>
+<li><strong>The choice is remembered in each browser.</strong> If the deck opens with all steps shown when you come to present, a notice says so: press <strong>A</strong> to step through again.</li>
+</ul>
 </section></section>
 <section>
 <section id="code-examples" class="title-slide slide level1 center">
@@ -4262,7 +4272,7 @@ import plotly.express as px
 
 px.scatter(x=[1,2,3], y=[2,3,4])
 ```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
-<div id="3aacc45f" class="cell" data-execution_count="1">
+<div id="76d6d9a6" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-label="1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
 <span id="cb1-2"><a href="" aria-label="2"></a></span>
 <span id="cb1-3"><a href="" aria-label="3"></a>px.scatter(x<span class="op">=</span>[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], y<span class="op">=</span>[<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -4281,16 +4291,16 @@ pio.renderers.default = &quot;notebook&quot;
 
 px.scatter(x=[1,2,3], y=[2,3,4], height=400)
 ```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
-<div id="f91a63fb" class="cell" data-execution_count="2">
+<div id="56d1117a" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-label="1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
 <span id="cb2-2"><a href="" aria-label="2"></a><span class="im">import</span> plotly.io <span class="im">as</span> pio</span>
 <span id="cb2-3"><a href="" aria-label="3"></a>pio.renderers.default <span class="op">=</span> <span class="st">"notebook"</span></span>
 <span id="cb2-4"><a href="" aria-label="4"></a></span>
 <span id="cb2-5"><a href="" aria-label="5"></a>px.scatter(x<span class="op">=</span>[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], y<span class="op">=</span>[<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>], height<span class="op">=</span><span class="dv">400</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
-<div style="height:400px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                    <div id="45621cbc-7730-4d36-a345-34698904235d" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("45621cbc-7730-4d36-a345-34698904235d")) {                    Plotly.newPlot(                        "45621cbc-7730-4d36-a345-34698904235d",                        [{"hovertemplate":"x=%{x}\u003cbr\u003ey=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","symbol":"circle"},"mode":"markers","name":"","orientation":"v","showlegend":false,"x":{"dtype":"i1","bdata":"AQID"},"xaxis":"x","y":{"dtype":"i1","bdata":"AgME"},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"x"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"y"}},"legend":{"tracegroupgap":0},"margin":{"t":60},"height":400},                        {"responsive": true}                    ).then(function(){
+<div style="height:400px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                    <div id="57225f00-cdd3-4851-a9bd-063f8de071e0" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("57225f00-cdd3-4851-a9bd-063f8de071e0")) {                    Plotly.newPlot(                        "57225f00-cdd3-4851-a9bd-063f8de071e0",                        [{"hovertemplate":"x=%{x}\u003cbr\u003ey=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","symbol":"circle"},"mode":"markers","name":"","orientation":"v","showlegend":false,"x":{"dtype":"i1","bdata":"AQID"},"xaxis":"x","y":{"dtype":"i1","bdata":"AgME"},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"x"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"y"}},"legend":{"tracegroupgap":0},"margin":{"t":60},"height":400},                        {"responsive": true}                    ).then(function(){
                             
-var gd = document.getElementById('45621cbc-7730-4d36-a345-34698904235d');
+var gd = document.getElementById('57225f00-cdd3-4851-a9bd-063f8de071e0');
 var x = new MutationObserver(function (mutations, observer) {{
         var display = window.getComputedStyle(gd).display;
         if (!display || display === 'none') {{
@@ -4330,11 +4340,11 @@ pio.renderers.default = &quot;notebook&quot;
 
 px.scatter(x=[1,2,3], y=[2,3,4])
 ```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
-<div id="b891bb8f" class="cell" data-execution_count="3">
+<div id="ad33267e" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
-<div style="height:525px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                    <div id="6e2a3016-50f3-4008-948d-ba41c88b7f34" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("6e2a3016-50f3-4008-948d-ba41c88b7f34")) {                    Plotly.newPlot(                        "6e2a3016-50f3-4008-948d-ba41c88b7f34",                        [{"hovertemplate":"x=%{x}\u003cbr\u003ey=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","symbol":"circle"},"mode":"markers","name":"","orientation":"v","showlegend":false,"x":{"dtype":"i1","bdata":"AQID"},"xaxis":"x","y":{"dtype":"i1","bdata":"AgME"},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"x"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"y"}},"legend":{"tracegroupgap":0},"margin":{"t":60}},                        {"responsive": true}                    ).then(function(){
+<div style="height:525px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                    <div id="c282bf5c-bebd-45ab-8883-3fec778187f1" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("c282bf5c-bebd-45ab-8883-3fec778187f1")) {                    Plotly.newPlot(                        "c282bf5c-bebd-45ab-8883-3fec778187f1",                        [{"hovertemplate":"x=%{x}\u003cbr\u003ey=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","symbol":"circle"},"mode":"markers","name":"","orientation":"v","showlegend":false,"x":{"dtype":"i1","bdata":"AQID"},"xaxis":"x","y":{"dtype":"i1","bdata":"AgME"},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"x"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"y"}},"legend":{"tracegroupgap":0},"margin":{"t":60}},                        {"responsive": true}                    ).then(function(){
                             
-var gd = document.getElementById('6e2a3016-50f3-4008-948d-ba41c88b7f34');
+var gd = document.getElementById('c282bf5c-bebd-45ab-8883-3fec778187f1');
 var x = new MutationObserver(function (mutations, observer) {{
         var display = window.getComputedStyle(gd).display;
         if (!display || display === 'none') {{
@@ -4367,7 +4377,7 @@ if (outputEl) {{
 ```{python}
 {{< include code_examples/code_example_1.py >}}
 ```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
-<div id="3dd4c657" class="cell" data-execution_count="4">
+<div id="e3dfd68c" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a><span class="bu">print</span>(<span class="st">"Never gonna give you up"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
@@ -4379,7 +4389,7 @@ if (outputEl) {{
 #| eval: true
 {{< include code_examples/code_example_1.py >}}
 ```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
-<div id="a9487cf5" class="cell" data-execution_count="5">
+<div id="0b2bda89" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-label="1"></a><span class="bu">print</span>(<span class="st">"Never gonna give you up"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Never gonna give you up</code></pre>
@@ -4578,6 +4588,132 @@ st.write(f&quot;Chosen value: {chosen_value}&quot;)
 </div>
 </div>
 </section>
+<section id="typing-out-code-with-captions" class="slide level2">
+<h2>Typing out code, with captions</h2>
+<p>Write a line of text after a version and it becomes that version’s caption. The caption changes as the next version starts typing, so you can explain each step as it appears.</p>
+<button type="button" class="show-code-btn" data-code="::: {.code-typewriter}
+```{.python}
+name = st.text_input(&quot;What's your name?&quot;)
+```
+
+Ask for a name.
+
+```{.python}
+name = st.text_input(&quot;What's your name?&quot;)
+
+if name:
+    st.write(f&quot;Hello, {name}!&quot;)
+```
+
+Greet them, but only once they've typed something: `name` is `&quot;&quot;` until then.
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="code-typewriter" data-ct-autoplay="false" data-ct-emphasis="true" data-ct-emphasis-lasts="step" data-ct-speed="35" data-ct-pause="1500" data-ct-typed-style="" data-ct-typed-scope="chars" data-ct-typed-lasts="step" data-ct-fit="false" data-ct-align="left">
+<div class="ct-version">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="" aria-label="1"></a>name <span class="op">=</span> st.text_input(<span class="st">"What's your name?"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="ct-version ct-hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="" aria-label="1"></a>name <span class="op">=</span> st.text_input(<span class="st">"What's your name?"</span>)</span>
+<span id="cb15-2"><a href="" aria-label="2"></a></span>
+<span id="cb15-3"><a href="" aria-label="3"></a><span class="cf">if</span> name:</span>
+<span id="cb15-4"><a href="" aria-label="4"></a>    st.write(<span class="ss">f"Hello, </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">!"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="fragment ct-step" data-ct-step="1">
+
+</div>
+<div class="ct-captions">
+<div class="ct-caption" data-ct-version="0">
+<p>Ask for a name.</p>
+</div>
+<div class="ct-caption" data-ct-version="1">
+<p>Greet them, but only once they’ve typed something: <code>name</code> is <code>""</code> until then.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="editing-a-line-in-place" class="slide level2">
+<h2>Editing a line in place</h2>
+<p>When only part of a line changes, just that part is deleted and retyped. <code>typed-highlight="true"</code> puts a background behind the new code, so students can see exactly what changed.</p>
+<button type="button" class="show-code-btn" data-code="::: {.code-typewriter typed-highlight=&quot;true&quot;}
+```{.python}
+def patient_generator(self):
+    while True:
+        yield self.env.timeout(5)
+        self.env.process(self.attend_clinic())
+```
+
+A patient arrives exactly every 5 minutes.
+
+```{.python}
+def patient_generator(self):
+    while True:
+        sampled_inter = random.expovariate(1 / 5)
+        yield self.env.timeout(sampled_inter)
+        self.env.process(self.attend_clinic())
+```
+
+Now they arrive every 5 minutes *on average*, sampled from an exponential distribution.
+:::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="code-typewriter" data-ct-autoplay="false" data-ct-emphasis="true" data-ct-emphasis-lasts="step" data-ct-speed="35" data-ct-pause="1500" data-ct-typed-style="background-color: rgba(255, 213, 0, 0.35)" data-ct-typed-scope="chars" data-ct-typed-lasts="step" data-ct-fit="false" data-ct-align="left">
+<div class="ct-version">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="" aria-label="1"></a><span class="kw">def</span> patient_generator(<span class="va">self</span>):</span>
+<span id="cb16-2"><a href="" aria-label="2"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb16-3"><a href="" aria-label="3"></a>        <span class="cf">yield</span> <span class="va">self</span>.env.timeout(<span class="dv">5</span>)</span>
+<span id="cb16-4"><a href="" aria-label="4"></a>        <span class="va">self</span>.env.process(<span class="va">self</span>.attend_clinic())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="ct-version ct-hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="" aria-label="1"></a><span class="kw">def</span> patient_generator(<span class="va">self</span>):</span>
+<span id="cb17-2"><a href="" aria-label="2"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb17-3"><a href="" aria-label="3"></a>        sampled_inter <span class="op">=</span> random.expovariate(<span class="dv">1</span> <span class="op">/</span> <span class="dv">5</span>)</span>
+<span id="cb17-4"><a href="" aria-label="4"></a>        <span class="cf">yield</span> <span class="va">self</span>.env.timeout(sampled_inter)</span>
+<span id="cb17-5"><a href="" aria-label="5"></a>        <span class="va">self</span>.env.process(<span class="va">self</span>.attend_clinic())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="fragment ct-step" data-ct-step="1">
+
+</div>
+<div class="ct-captions">
+<div class="ct-caption" data-ct-version="0">
+<p>A patient arrives exactly every 5 minutes.</p>
+</div>
+<div class="ct-caption" data-ct-version="1">
+<p>Now they arrive every 5 minutes <em>on average</em>, sampled from an exponential distribution.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="code-that-follows-the-explanation" class="slide level2">
+<h2>Code that follows the explanation</h2>
+<p>Give <code>code-line-style-follow</code> a CSS selector and the code’s steps move along with other fragments on the slide, here the bullets on the right. <code>li.fragment</code> matches the items of an <code>.incremental</code> list.</p>
+<button type="button" class="show-code-btn" data-code=":::: {.columns}
+::: {.column width=&quot;55%&quot;}
+```{.python code-line-style=&quot;|focus:1|focus:2|focus:3-4&quot; code-line-style-follow=&quot;li.fragment&quot; code-line-style-preset=&quot;emphasis&quot;}
+with self.nurse.request() as req:
+    yield req
+    sampled_time = random.expovariate(1 / 6)
+    yield self.env.timeout(sampled_time)
+```
+:::
+::: {.column width=&quot;45%&quot;}
+::: {.incremental}
+- Ask for a nurse
+- Wait in the queue until one is free
+- Spend some time with them
+:::
+:::
+::::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-code-line-style="|focus:1|focus:2|focus:3-4" data-code-line-style-follow="li.fragment" data-code-line-style-preset="emphasis"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="" aria-label="1"></a><span class="cf">with</span> <span class="va">self</span>.nurse.request() <span class="im">as</span> req:</span>
+<span id="cb18-2"><a href="" aria-label="2"></a>    <span class="cf">yield</span> req</span>
+<span id="cb18-3"><a href="" aria-label="3"></a>    sampled_time <span class="op">=</span> random.expovariate(<span class="dv">1</span> <span class="op">/</span> <span class="dv">6</span>)</span>
+<span id="cb18-4"><a href="" aria-label="4"></a>    <span class="cf">yield</span> <span class="va">self</span>.env.timeout(sampled_time)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div><div class="column" style="width:45%;">
+<ul>
+<li class="fragment">Ask for a nurse</li>
+<li class="fragment">Wait in the queue until one is free</li>
+<li class="fragment">Spend some time with them</li>
+</ul>
+</div></div>
+</section>
 <section id="embedded-streamlit" class="slide level2">
 <h2>Embedded Streamlit</h2>
 <button type="button" class="show-code-btn" data-code="## Embedded Streamlit
@@ -4746,6 +4882,31 @@ A simple value box can help convey points, especially when combined with fragmen
 <p>Add <code>.lightbox</code> to an image and clicking it opens it full screen. Use this for detailed screenshots or GIFs you’ve had to shrink to fit on the slide. For a plot made by a code cell, use the <code>#| lightbox: true</code> cell option instead.</p>
 <button type="button" class="show-code-btn" data-code="![](assets/2025-06-25-16-29-01.png){.lightbox height=300 fig-alt=&quot;GitHub Pages settings, publishing from the docs folder of the main branch&quot;}" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <p><a href="assets/2025-06-25-16-29-01.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="assets/2025-06-25-16-29-01.png" alt="GitHub Pages settings, publishing from the docs folder of the main branch" height="300"></a></p>
+</section>
+<section id="gifs-that-play-once" class="slide level2">
+<h2>GIFs that play once</h2>
+<p>A GIF that loops forever pulls attention away from whatever you say next. Add <code>.play-once</code> and it plays once, then holds its last frame. It starts again whenever you come back to the slide, and when you click it.</p>
+<button type="button" class="show-code-btn" data-code=":::: {.columns}
+::: {.column width=&quot;50%&quot;}
+**Loops** (the default)
+
+![](assets/sample_queue.gif){width=&quot;95%&quot; fig-alt=&quot;Four patients join a queue and are seen by a nurse one at a time&quot;}
+:::
+::: {.column width=&quot;50%&quot;}
+**`.play-once`**
+
+![](assets/sample_queue.gif){.play-once width=&quot;95%&quot; fig-alt=&quot;Four patients join a queue and are seen by a nurse one at a time&quot;}
+:::
+::::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Loops</strong> (the default)</p>
+<p><img data-src="assets/sample_queue.gif" style="width:95.0%" alt="Four patients join a queue and are seen by a nurse one at a time"></p>
+</div><div class="column" style="width:50%;">
+<p><strong><code>.play-once</code></strong></p>
+<p><img data-src="assets/sample_queue.gif" class="play-once" style="width:95.0%" alt="Four patients join a queue and are seen by a nurse one at a time"></p>
+</div></div>
+<p><code>{gif-plays=3}</code> plays a GIF three times, and <code>.play-once</code> after a slide’s title applies to every GIF on it.</p>
 </section>
 <section id="embedding-a-website" class="slide level2">
 <h2>Embedding a website</h2>
@@ -5111,10 +5272,10 @@ When this fragment is shown, the first line of code will have the `focus` class 
 Then this line when we move through
 :::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
 <p>Using reunings code focus extension, we can highlight different parts of a code example.</p>
-<div id="9b1ac9f7" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="" aria-label="1"></a>answer <span class="op">=</span> <span class="st">"42"</span></span>
-<span id="cb14-2"><a href="" aria-label="2"></a>question <span class="op">=</span> <span class="st">"What is the answer to life, the universe, and everything?"</span></span>
-<span id="cb14-3"><a href="" aria-label="3"></a><span class="bu">print</span>(<span class="ss">f"Question: '</span><span class="sc">{</span>question<span class="sc">}</span><span class="ss">'</span><span class="ch">\n</span><span class="ss"> Answer: '</span><span class="sc">{</span>answer<span class="sc">}</span><span class="ss">'"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="4a589030" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="" aria-label="1"></a>answer <span class="op">=</span> <span class="st">"42"</span></span>
+<span id="cb19-2"><a href="" aria-label="2"></a>question <span class="op">=</span> <span class="st">"What is the answer to life, the universe, and everything?"</span></span>
+<span id="cb19-3"><a href="" aria-label="3"></a><span class="bu">print</span>(<span class="ss">f"Question: '</span><span class="sc">{</span>question<span class="sc">}</span><span class="ss">'</span><span class="ch">\n</span><span class="ss"> Answer: '</span><span class="sc">{</span>answer<span class="sc">}</span><span class="ss">'"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="fragment current-only" data-code-focus="1">
 <p>When this fragment is shown, the first line of code will have the <code>focus</code> class added to it and it gets highlighted.</p>
@@ -5152,9 +5313,79 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IG1hdHBsb3RsaWIu
 waits = [12, 45, 7, 30]
 print(f&quot;Mean wait: {sum(waits) / len(waits)} minutes&quot;)
 ```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource python no-pyodide-try number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="" aria-label="1"></a>waits <span class="op">=</span> [<span class="dv">12</span>, <span class="dv">45</span>, <span class="dv">7</span>, <span class="dv">30</span>]</span>
-<span id="cb15-2"><a href="" aria-label="2"></a><span class="bu">print</span>(<span class="ss">f"Mean wait: </span><span class="sc">{</span><span class="bu">sum</span>(waits) <span class="op">/</span> <span class="bu">len</span>(waits)<span class="sc">}</span><span class="ss"> minutes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource python no-pyodide-try number-lines code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="" aria-label="1"></a>waits <span class="op">=</span> [<span class="dv">12</span>, <span class="dv">45</span>, <span class="dv">7</span>, <span class="dv">30</span>]</span>
+<span id="cb20-2"><a href="" aria-label="2"></a><span class="bu">print</span>(<span class="ss">f"Mean wait: </span><span class="sc">{</span><span class="bu">sum</span>(waits) <span class="op">/</span> <span class="bu">len</span>(waits)<span class="sc">}</span><span class="ss"> minutes"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="pyodide-popup-try-wrap"><button type="button" class="pyodide-popup-try" data-snippet="1">Try it</button><script type="application/json" id="pyodide-popup-snippet-1">{"autorun":false,"code":"waits = [12, 45, 7, 30]\nprint(f\"Mean wait: {sum(waits) / len(waits)} minutes\")"}</script></div>
+</section>
+<section id="try-it-buttons-that-build-on-each-other" class="slide level2">
+<h2>Try it buttons that build on each other</h2>
+<p>Buttons with the same <code>group</code> share their variables, like cells in a notebook, so run the left one before the right one. A <code>.pyodide-setup</code> block runs first and isn’t shown on the slide.</p>
+<button type="button" class="show-code-btn" data-code="```{.python .pyodide-setup group=&quot;waits&quot;}
+import pandas as pd
+```
+
+:::: {.columns}
+::: {.column width=&quot;50%&quot;}
+```{.python .pyodide-try group=&quot;waits&quot; show-code=&quot;true&quot;}
+waits = pd.DataFrame({
+    &quot;clinic&quot;: [&quot;A&quot;, &quot;A&quot;, &quot;B&quot;, &quot;B&quot;],
+    &quot;wait&quot;: [12, 45, 7, 30],
+})
+waits
+```
+:::
+::: {.column width=&quot;50%&quot;}
+```{.python .pyodide-try group=&quot;waits&quot; show-code=&quot;true&quot; label=&quot;Then try this&quot;}
+waits.groupby(&quot;clinic&quot;)[&quot;wait&quot;].mean()
+```
+:::
+::::" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource python no-pyodide-try number-lines code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="" aria-label="1"></a>waits <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb21-2"><a href="" aria-label="2"></a>    <span class="st">"clinic"</span>: [<span class="st">"A"</span>, <span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"B"</span>],</span>
+<span id="cb21-3"><a href="" aria-label="3"></a>    <span class="st">"wait"</span>: [<span class="dv">12</span>, <span class="dv">45</span>, <span class="dv">7</span>, <span class="dv">30</span>],</span>
+<span id="cb21-4"><a href="" aria-label="4"></a>})</span>
+<span id="cb21-5"><a href="" aria-label="5"></a>waits</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="pyodide-popup-try-wrap"><button type="button" class="pyodide-popup-try" data-snippet="2">Try it</button><script type="application/json" id="pyodide-popup-snippet-2">{"autorun":false,"code":"waits = pd.DataFrame({\n    \"clinic\": [\"A\", \"A\", \"B\", \"B\"],\n    \"wait\": [12, 45, 7, 30],\n})\nwaits","group":"waits"}</script></div>
+</div><div class="column" style="width:50%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource python no-pyodide-try number-lines code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="" aria-label="1"></a>waits.groupby(<span class="st">"clinic"</span>)[<span class="st">"wait"</span>].mean()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="pyodide-popup-try-wrap"><button type="button" class="pyodide-popup-try" data-snippet="3">Then try this</button><script type="application/json" id="pyodide-popup-snippet-3">{"autorun":false,"code":"waits.groupby(\"clinic\")[\"wait\"].mean()","group":"waits"}</script></div>
+</div></div>
+</section>
+<section id="plots-from-a-try-it-button" class="slide level2">
+<h2>Plots from a Try it button</h2>
+<p><code>autorun="true"</code> runs the code as soon as the window opens, so one click shows the plot. Packages that come with Pyodide, such as numpy, pandas and matplotlib, load when they’re imported.</p>
+<button type="button" class="show-code-btn" data-code="```{.python .pyodide-try show-code=&quot;true&quot; autorun=&quot;true&quot; label=&quot;Show the plot&quot;}
+import matplotlib.pyplot as plt
+import numpy as np
+
+waits = np.random.exponential(20, 500)
+plt.hist(waits, bins=30)
+plt.xlabel(&quot;Wait (minutes)&quot;)
+plt.show()
+```" title="View and copy the code for this slide">&lt;/&gt; View code</button>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource python no-pyodide-try number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="" aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb23-2"><a href="" aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb23-3"><a href="" aria-label="3"></a></span>
+<span id="cb23-4"><a href="" aria-label="4"></a>waits <span class="op">=</span> np.random.exponential(<span class="dv">20</span>, <span class="dv">500</span>)</span>
+<span id="cb23-5"><a href="" aria-label="5"></a>plt.hist(waits, bins<span class="op">=</span><span class="dv">30</span>)</span>
+<span id="cb23-6"><a href="" aria-label="6"></a>plt.xlabel(<span class="st">"Wait (minutes)"</span>)</span>
+<span id="cb23-7"><a href="" aria-label="7"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="pyodide-popup-try-wrap"><button type="button" class="pyodide-popup-try" data-snippet="4">Show the plot</button><script type="application/json" id="pyodide-popup-snippet-4">{"autorun":true,"code":"import matplotlib.pyplot as plt\nimport numpy as np\n\nwaits = np.random.exponential(20, 500)\nplt.hist(waits, bins=30)\nplt.xlabel(\"Wait (minutes)\")\nplt.show()"}</script></div>
+<aside class="notes">
+<p>Python only downloads the first time a window is opened, which takes a few seconds. Open one before the session starts, or set <code>preload: idle</code> under <code>pyodide-popup</code> in <code>_metadata.yml</code>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="custom-title-slide-layout" class="slide level2">
 <h2>Custom title slide layout</h2>
@@ -5191,13 +5422,13 @@ print(f&quot;Mean wait: {sum(waits) / len(waits)} minutes&quot;)
 <section id="custom-title-slide---escape-hatch" class="slide level2">
 <h2>Custom Title Slide - Escape hatch</h2>
 <p>If a deck needs a hand-built title slide instead of the generated one, add <code>data-visibility: hidden</code> to <code>title-slide-attributes</code> to hide the generated slide, then reuse the same styling on a normal slide with the <code>.hsma-title</code> class and the <code>.hsma-ts-*</code> slot classes shown below:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="" aria-label="1"></a>::: {.hsma-title}</span>
-<span id="cb16-2"><a href="" aria-label="2"></a></span>
-<span id="cb16-3"><a href="" aria-label="3"></a>::: {.hsma-ts-text}</span>
-<span id="cb16-4"><a href="" aria-label="4"></a><span class="fu"># My Custom Title</span></span>
-<span id="cb16-5"><a href="" aria-label="5"></a>:::</span>
-<span id="cb16-6"><a href="" aria-label="6"></a></span>
-<span id="cb16-7"><a href="" aria-label="7"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb24-1"><a href="" aria-label="1"></a>::: {.hsma-title}</span>
+<span id="cb24-2"><a href="" aria-label="2"></a></span>
+<span id="cb24-3"><a href="" aria-label="3"></a>::: {.hsma-ts-text}</span>
+<span id="cb24-4"><a href="" aria-label="4"></a><span class="fu"># My Custom Title</span></span>
+<span id="cb24-5"><a href="" aria-label="5"></a>:::</span>
+<span id="cb24-6"><a href="" aria-label="6"></a></span>
+<span id="cb24-7"><a href="" aria-label="7"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section></section>
 <section>
 <section id="exercise-1" class="title-slide slide level1 center">
