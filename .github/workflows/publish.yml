@@ -1,0 +1,76 @@
+# Renders the deck and publishes it to GitHub Pages.
+#
+# - Push to main: render, then deploy to https://<owner>.github.io/<repo>/
+# - Pull request: render only, so a broken deck shows up before merging
+# - Actions tab -> "Publish slides" -> "Run workflow": render and deploy by hand
+#
+# ONE-TIME SETUP for each new repo made from this template:
+#   Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+# Until that's set, the "Configure Pages" step fails with an error about Pages
+# not being enabled. Re-run the workflow after changing the setting.
+#
+# docs/ is built here and is NOT committed -- see "Publishing" in README.md.
+
+name: Publish slides
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; don't cancel a deploy that's already under way.
+concurrency:
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Pinned to the version the template is developed against, so the
+      # published deck matches what you see locally. Bump it deliberately.
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.0
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      # Installs the Python packages the deck's {python} cells and render
+      # hooks need, exactly as pinned in uv.lock.
+      - name: Install Python environment
+        run: uv sync --locked
+
+      - name: Render
+        run: uv run quarto render --output-dir docs
+        env:
+          QUARTO_PYTHON: ${{ github.workspace }}/.venv/bin/python
+
+      - name: Configure Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      - name: Upload site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -7,11 +7,15 @@ every render, from that same header key:
   qr-code: auto   (or `true`) -- work the URL out, so a deck made from this
                   template automatically gets a QR code for its *own* GitHub
                   Pages site:
-                    1. a `CNAME` file in docs/ (Pages custom domain), else
+                    1. a `CNAME` file in docs/ (left over from a deck that
+                       used to publish a committed docs/ folder), else
                     2. the `origin` git remote, as
                        https://<owner>.github.io/<repo>/ (or
                        https://<owner>.github.io/ for a <owner>.github.io
-                       repo). Assumes Pages serves docs/, per README.md.
+                       repo). This works in the publish workflow too, since
+                       actions/checkout sets `origin`. If the deck has a
+                       custom domain (set under Settings -> Pages), give
+                       the URL explicitly instead.
   qr-code: "https://..."  -- use exactly this URL, e.g. when the hosted copy
                   isn't the repo your clone's `origin` points at.
   (unset/false)   -- no QR code; nothing is written.

@@ -4,13 +4,9 @@ This provides a starting point for making HSMA slides using the Quarto platform.
 
 Make your changes to the `slides.qmd` file.
 
-Then run `quarto render --output-dir docs` (always pass `--output-dir` explicitly -- see "Publishing, and the docs/ folder" below for why).
+Preview it locally with `quarto preview slides.qmd`, or render the full deck with `quarto render --output-dir docs` (always pass `--output-dir` explicitly -- see "Publishing" below for why).
 
-The final output can be hosted on Github Pages.
-
-The output of `slides.qmd` is set to automatically be `docs/index.html`, so point your github pages site to the docs folder.
-
-![](assets/2025-06-25-16-29-01.png)
+To publish, push to `main`. A GitHub Actions workflow renders the deck and puts it on GitHub Pages at `https://<owner>.github.io/<repo>/`. A new repo made from this template needs one setting changed first -- see "Publishing" below.
 
 ## Setting up the Python environment
 
@@ -46,13 +42,21 @@ Note that only `{python}` cells marked `eval: true` run at render time. Code in 
 
 After making any changes to the *custom.scss* file (or *title-slide.scss*), close any quarto preview windows and/or terminals you have open, then start the preview from scratch. Updates will not be pulled through when saving the updated file or re-clicking on preview, even if the page appears to reload.
 
-## Publishing, and the docs/ folder
+## Publishing
 
-`docs/` is the GitHub Pages source, so **it must be committed** — never add it to `.gitignore`. If you do, every render produces new content-hashed filenames that `git add -A` silently skips, and you end up needing `git add -f` forever.
+`.github/workflows/publish.yml` publishes the deck. On every push to `main` it installs Quarto and the Python environment from `uv.lock`, runs `quarto render --output-dir docs`, and deploys `docs/` to GitHub Pages. It also renders (without deploying) on pull requests, so a change that breaks the render shows up as a failed check before you merge. You can re-run it by hand from the Actions tab ("Publish slides" → "Run workflow").
 
-Quarto's default (non-website) project type copies the **entire project directory** into `docs/` on every render, and it ignores `.gitignore`. Left alone, `docs/` fills up with your source files, `data/` folders, `__pycache__/`, lockfiles and multi-megabyte Jupyter intermediates — all of which get published. `_docs_cleanup.py`, wired in as a `post-render` hook in `_quarto.yml`, is what stops that: after each render it deletes everything in `docs/` that isn't on the `docs-keep` allowlist.
+**One-time setup for a new repo made from this template:** go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. Until you do, the workflow's "Configure Pages" step fails with an error saying Pages isn't enabled. Change the setting, then re-run the workflow.
 
-To customise it for your deck, **edit the `docs-keep:` list in `_quarto.yml`, not the Python**. Add any folder your deck links to at runtime (extra images, PDFs, data files, handouts). If you drop something the deck actually needs, the deck breaks silently on the published site — so open `docs/index.html` and click through after changing the list.
+`docs/` is now just a local build folder. It's in `.gitignore`, so don't commit it. Render into it locally when you want to check exactly what will be published.
+
+CI runs the deck's `{python}` cells itself (`_freeze/` is gitignored, so nothing is reused from your machine). That's fine for quick cells like the examples here. If your deck has slow cells, or cells that need data that isn't in the repo, remove `/_freeze/` from `.gitignore`, render locally, and commit `_freeze/`. Quarto then reuses those results in CI and only re-runs a cell's document when its source changes.
+
+### What gets published
+
+Quarto's default (non-website) project type copies the **entire project directory** into `docs/` on every render, and it ignores `.gitignore`. Left alone, `docs/` fills up with your source files, `data/` folders, `__pycache__/`, lockfiles and multi-megabyte Jupyter intermediates — all of which get published. `_docs_cleanup.py`, wired in as a `post-render` hook in `_quarto.yml`, is what stops that: after each render it deletes everything in `docs/` that isn't on the `docs-keep` allowlist. It runs in the workflow too, so this list is exactly what goes onto the site.
+
+To customise it for your deck, **edit the `docs-keep:` list in `_quarto.yml`, not the Python**. Add any folder your deck links to at runtime (extra images, PDFs, data files, handouts). If you drop something the deck actually needs, the deck breaks silently on the published site — so render locally, open `docs/index.html` and click through after changing the list.
 
 Also in `_quarto.yml`, the `render:` list names the deck's entry file. If you rename `slides.qmd`, update it to match.
 
@@ -63,6 +67,17 @@ Also in `_quarto.yml`, the `render:` list names the deck's entry file. If you re
 **`docs/` is still full of junk after a render.** Check for a leftover `quarto preview` process first — a background watcher will keep re-triggering the full-directory copy on every file save, independent of the cleanup hook, and it looks exactly like the fix not working. On Windows: `tasklist | findstr /i "quarto deno"`. Elsewhere: `ps aux | grep quarto`.
 
 **`.quartoignore` doesn't help.** It only applies to `quarto use template` scaffolding and has no effect on `quarto render`.
+
+**The workflow failed.** Open the failed run in the Actions tab and expand the red step. "Configure Pages" failing means the one-time Pages setting above hasn't been changed. "Install Python environment" failing with a lockfile error means `pyproject.toml` was edited without re-running `uv lock`. "Render" failing is the same error you'd get rendering locally.
+
+### Moving an existing deck over
+
+Decks made from an older copy of this template commit `docs/` and publish it with "Deploy from a branch". To switch one over:
+
+1. Copy `.github/workflows/publish.yml` from this template into the deck's repo.
+2. Add `/docs/` to `.gitignore` and run `git rm -r --cached docs` (this untracks it but leaves your local copy).
+3. Check the deck renders from a fresh `uv sync` -- CI won't have anything that's only on your machine.
+4. Commit and push to `main`, then switch **Settings → Pages → Source** to **GitHub Actions** and re-run the workflow. The old site keeps being served until the first successful deploy replaces it.
 
 **The cleanup did nothing and printed a warning.** That's deliberate — if `docs-keep` is missing or empty, the script refuses to guess what's safe to delete rather than emptying your output folder.
 
@@ -96,6 +111,13 @@ it needs. Give the extra deck its own `_quarto-<name>.yml` project profile
 (and its own `docs-keep`, since a second deck's output files shouldn't be on
 the first deck's allowlist or vice versa), and always render it with
 `quarto render --profile <name> --output-dir docs_<name>`.
+
+The publish workflow only uploads `docs/`, so to publish the extra deck too,
+add steps to `publish.yml` after "Render": render the second deck with the
+command above, then move its output inside the first deck's
+(`mv docs_<name> docs/<name>`), so it's served at
+`https://<owner>.github.io/<repo>/<name>/`. Add `/docs_*/` to `.gitignore`
+as well.
 
 ## "View code" buttons
 
@@ -137,7 +159,7 @@ The QR code image, `assets/slides_qr.svg`, is regenerated before every render by
 `_make_slides_qr.py` (a `pre-render` hook in `_quarto.yml`) from the deck header's `qr-code:`.
 With `qr-code: auto`, a deck made from this template automatically points at its *own* GitHub
 Pages site: `https://<owner>.github.io/<repo>/`, worked out from the `origin` git remote, or the
-custom domain in `docs/CNAME`. If the deck is hosted somewhere else — e.g. you work from a
+custom domain in `docs/CNAME` (from a deck that used to commit `docs/`). If you've set a custom domain in **Settings → Pages**, give the URL explicitly. If the deck is hosted somewhere else — e.g. you work from a
 personal fork but the organisation's copy is the published one — give the URL instead:
 `qr-code: "https://hsma-programme.github.io/my-deck/"`. The script needs the `segno` package (in
 `pyproject.toml`; `uv sync` installs it); without it the render still works but the QR code isn't

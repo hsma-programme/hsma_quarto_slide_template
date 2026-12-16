@@ -29,7 +29,8 @@ project:
   # This hook deletes everything in output-dir that isn't listed in docs-keep
   # below. Please don't remove it -- without it, docs/ silently accumulates
   # your source files, data folders, __pycache__, lockfiles and multi-MB
-  # Jupyter intermediates, and GitHub Pages publishes the lot.
+  # Jupyter intermediates, and the publish workflow uploads the lot to
+  # GitHub Pages.
   post-render:
     - _docs_vendor_widget_assets.py
     - _docs_cleanup.py
