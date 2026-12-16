@@ -99,7 +99,7 @@ the first deck's allowlist or vice versa), and always render it with
 
 ## "View code" buttons
 
-The `show-code` filter (`_extensions/hsma-programme/show-code/`) adds a **View code** button to a slide, which opens an overlay with the markdown that built it and a copy button. The example slides use it so people can lift each feature straight into their own deck. Mark what to show in one of two ways:
+The [show-code](https://github.com/bergam0t/quarto-show-code) filter (`_extensions/bergam0t/show-code/`) adds a **View code** button to a slide, which opens an overlay with the markdown that built it and a copy button. The example slides use it so people can lift each feature straight into their own deck. Mark what to show in one of two ways:
 
 - `## Slide title {.show-code}` shows the whole slide, heading included (with `.show-code` removed).
 - A `::: {.show-code}` div shows just what's inside it. The div itself is removed when rendering, so it doesn't change the slide's layout. Give it one more colon than any div inside it (e.g. `:::: {.show-code}` around a `:::` div).
@@ -173,7 +173,16 @@ Various extensions have been pre-installed for convenience.
 
 These include
 
-- [quarto-stlite](https://github.com/whitphx/quarto-stlite) for embedding of interactive streamlit apps
+- [quarto-stlite](https://github.com/bergam0t/quarto-stlite) (a fork of [whitphx/quarto-stlite](https://github.com/whitphx/quarto-stlite)) for embedding interactive streamlit apps. Each app only loads when its slide is near, and is capped at 675px tall (`stlite: max-height:` in `_metadata.yml`)
+- [focus-list](https://github.com/bergam0t/quarto-focus-list) for `{.focus-list}` lists that dim earlier points as you step through
+- [value-box](https://github.com/bergam0t/quarto-value-box) for styled value boxes
+- [show-code](https://github.com/bergam0t/quarto-show-code) for the **View code** buttons (see above)
+- [code-line-style](https://github.com/bergam0t/quarto-code-line-style) (a fork of [EmilHvitfeldt/quarto-code-line-style](https://github.com/EmilHvitfeldt/quarto-code-line-style)) for dimming, highlighting and stepping through lines of code
+- [code-typewriter](https://github.com/bergam0t/quarto-code-typewriter) for typing out the changes between versions of a code block
+- [fragment-toggle](https://github.com/bergam0t/quarto-fragment-toggle) so readers can switch off every within-slide step and see each slide complete
+- [deck-search](https://github.com/bergam0t/quarto-deck-search) for a Search tab in the slide menu that copes with code
+- [pyodide-popup](https://github.com/bergam0t/quarto-pyodide-popup) for a Python scratchpad over the slides, and `{.python .pyodide-try}` "Try it" buttons
+- [gif-control](https://github.com/bergam0t/quarto-gif-control) to make a GIF play once (`![](reaction.gif){.play-once}`) or a set number of times (`{gif-plays=3}`) and then hold its last frame. Needs the deck served over HTTP (`quarto preview` or GitHub Pages), not opened as a file
 - [quarto-verticator](https://github.com/Martinomagnifico/quarto-verticator) for visibility and easy navigation of vertical slide stacks
 - [reveal-header](https://github.com/shafayetShafee/reveal-header) for adding a header
 
@@ -181,6 +190,10 @@ These include
 ## Useful shortcuts
 
 - Press 'q' to turn the mouse to/from a laser pointer.
+- Press 'a' to show every slide complete (all fragments and code steps), and again to step through them.
+- Press 'y' to open the Python scratchpad, and 'Esc' to close it.
+- Press 'Ctrl+Shift+F' to search the slides.
+- Press 'v' to open the accessibility settings menu (font size, contrast and so on).
 - Press 'f' to put the slides into fullscreen
 - Press 's' to bring up the speaker view
 - Hold 'Alt' and click somewhere on the slide to zoom in. Click again while holding 'Alt' to return to the original zoom level.

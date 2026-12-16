@@ -1,6 +1,6 @@
-title: show-code
-author: HSMA Programme
-version: 1.0.0
+title: Show Code
+author: Sammi Rosser, Claude Opus 5.5
+version: 1.1.0
 quarto-required: ">=1.4.0"
 contributes:
   filters:

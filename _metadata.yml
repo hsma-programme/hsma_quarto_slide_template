@@ -16,9 +16,8 @@ execute:
   echo: true # Display code cells by default
 format:
   live-revealjs:
-    embed-resources: false # necessary for stlite-quarto and chalkboard to work
+    embed-resources: false # necessary for stlite-quarto to work
     # embed-resources: true # comment in/out as appropriate
-    chalkboard: true
     view-distance: 3 # only load slides near the current one, so GIFs/animations further on don't load (and play) too early
     height: 800 # default height and width ensure consistent behaviour on different screens
     width: 1250 # would recommend leaving this and height value as they are
@@ -69,6 +68,12 @@ format:
       slide-change-cue:
         visual: false
         audio: false
+      menu:
+        shortcut: "v" # the default, "a", is fragment-toggle's key (show all steps)
+# Cap embedded Streamlit apps' height; taller apps scroll inside their frame
+# (see bergam0t/quarto-stlite's README for the lazy-loading options)
+stlite:
+  max-height: 675px
 revealjs-plugins:
   - verticator
   - fullscreen
@@ -77,11 +82,16 @@ revealjs-plugins:
   - a11y
   - tabset
   - codewindow
+  - deck-search # Search tab in the slide menu (Ctrl+Shift+F)
+  - gif-control # {.play-once} / {gif-plays=3} on GIFs
 filters:
-  - stlite # modified stlite extension
+  - bergam0t/stlite # loads each app only when its slide is near
   - reveal-header
   - bergam0t/value-box
   - bergam0t/focus-list
   - code-fullscreen
-  - code-line-style
-  - show-code # "View code" button on slides marked {.show-code}
+  - bergam0t/code-line-style
+  - bergam0t/code-typewriter # types the changes between versions of a code block
+  - bergam0t/pyodide-popup # Python scratchpad (Y) and {.python .pyodide-try} buttons
+  - bergam0t/show-code # "View code" button on slides marked {.show-code}
+  - bergam0t/fragment-toggle # A switches every within-slide step on/off

@@ -113,12 +113,28 @@ local function heading_has_show_code(line)
   return attrs ~= nil and has_show_code(attrs)
 end
 
--- Removes `.show-code` from a heading's attribute block, dropping the block
--- entirely if nothing else is left in it.
+-- Per-overlay styling attributes, read from marked headings and divs and
+-- never shown in the overlay's code.
+local STYLE_ATTRS = { "show-code-class", "show-code-style" }
+
+local function remove_attr(attrs, name)
+  local key = "%s*" .. name:gsub("%-", "%%-") .. "%s*=%s*"
+  for _, value in ipairs({ '"[^"]*"', "'[^']*'", "[^%s}]+" }) do
+    attrs = attrs:gsub(key .. value, "")
+  end
+  return attrs
+end
+
+-- Removes `.show-code` (and the styling attributes) from a heading's
+-- attribute block, dropping the block entirely if nothing else is left in it.
 local function clean_heading(line)
   local suffix = line:match("%b{}%s*$")
   local title = line:sub(1, #line - #suffix)
-  local attrs = suffix:gsub("%s*%.show%-code%f[^%w_%-]", ""):gsub("{%s+", "{"):gsub("%s+$", "")
+  local attrs = suffix:gsub("%s*%.show%-code%f[^%w_%-]", "")
+  for _, name in ipairs(STYLE_ATTRS) do
+    attrs = remove_attr(attrs, name)
+  end
+  attrs = attrs:gsub("{%s+", "{"):gsub("%s+}", "}"):gsub("%s+$", "")
   if attrs == "{}" then
     return (title:gsub("%s+$", ""))
   end
@@ -219,11 +235,51 @@ local function escape_attr(s)
   return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"):gsub('"', "&quot;"))
 end
 
-local function button(source)
+-- Deck-wide styling from the document header:
+--   show-code:
+--     class: light
+--     style: "--show-code-font-size: 18px"
+local deck_style = { class = "", style = "" }
+
+local function read_deck_style(meta)
+  local opts = meta["show-code"]
+  if type(opts) ~= "table" then
+    return
+  end
+  for key in pairs(deck_style) do
+    if opts[key] ~= nil then
+      deck_style[key] = pandoc.utils.stringify(opts[key])
+    end
+  end
+end
+
+-- An element's own `show-code-class` / `show-code-style` replace the
+-- deck-wide value of the same kind.
+local function overlay_style(el)
+  return {
+    class = el.attributes["show-code-class"] or deck_style.class,
+    style = el.attributes["show-code-style"] or deck_style.style,
+  }
+end
+
+local function strip_style_attrs(el)
+  for _, name in ipairs(STYLE_ATTRS) do
+    el.attributes[name] = nil
+  end
+end
+
+local function button(source, style)
+  local extra = ""
+  if style.class ~= "" then
+    extra = extra .. string.format(' data-class="%s"', escape_attr(style.class))
+  end
+  if style.style ~= "" then
+    extra = extra .. string.format(' data-style="%s"', escape_attr(style.style))
+  end
   return pandoc.RawBlock("html", string.format(
-    '<button type="button" class="show-code-btn" data-code="%s" '
+    '<button type="button" class="show-code-btn" data-code="%s"%s '
       .. 'title="View and copy the code for this slide">&lt;/&gt; View code</button>',
-    escape_attr(source)))
+    escape_attr(source), extra))
 end
 
 function Pandoc(doc)
@@ -240,12 +296,14 @@ function Pandoc(doc)
       Header = function(el)
         if el.classes:includes("show-code") then
           el.classes = el.classes:filter(function(c) return c ~= "show-code" end)
+          strip_style_attrs(el)
           return el
         end
       end,
     })
   end
 
+  read_deck_style(doc.meta)
   local lines = {}
   expand(quarto.doc.input_file, lines, 0)
   local div_sources, heading_sources = collect_sources(lines)
@@ -259,7 +317,7 @@ function Pandoc(doc)
       div_count = div_count + 1
       local blocks = pandoc.Blocks({})
       if div_sources[div_count] then
-        blocks:insert(button(div_sources[div_count]))
+        blocks:insert(button(div_sources[div_count], overlay_style(el)))
       end
       blocks:extend(el.content)
       return blocks
@@ -270,8 +328,10 @@ function Pandoc(doc)
       end
       heading_count = heading_count + 1
       el.classes = el.classes:filter(function(c) return c ~= "show-code" end)
+      local style = overlay_style(el)
+      strip_style_attrs(el)
       if heading_sources[heading_count] then
-        return { el, button(heading_sources[heading_count]) }
+        return { el, button(heading_sources[heading_count], style) }
       end
       return el
     end,
@@ -286,7 +346,7 @@ function Pandoc(doc)
 
   quarto.doc.add_html_dependency({
     name = "show-code",
-    version = "1.0.0",
+    version = "1.1.0",
     scripts = { "show-code.js" },
     stylesheets = { "show-code.css" },
   })

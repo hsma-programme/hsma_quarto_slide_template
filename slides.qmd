@@ -92,6 +92,19 @@ To add the button to your own slides:
 - `{.show-code}` after a slide's title shows the whole slide
 - a `::: {.show-code}` div around part of a slide shows just that part, without changing the slide's layout
 
+## Using the slides after the session
+
+Students coming back to a deck as reference material can:
+
+- press **A** (or **Tools → Show all steps** in the ☰ menu) to show every slide complete, with no fragments or code steps to click through
+- press **Ctrl+Shift+F** (or the **Search** tab in the ☰ menu) to find a slide, e.g. the one with `st.session_state` on it
+
+Link straight to the all-steps version from a course page by adding `?fragments=false` to the deck's URL:
+
+::: {.show-code}
+[Slides](index.html) · [Slides with all steps shown](index.html?fragments=false)
+:::
+
 # Code Examples
 
 ## Defining code snippets in the qmd file {.show-code}
@@ -234,6 +247,34 @@ def attend_clinic(self, patient):
 :::
 :::
 
+::::
+
+## Typing out code
+
+Put two or more versions of a code block in a `.code-typewriter` div, and each click types the changes from one version to the next. This works well for building up code with beginners, as it gives you time to talk through each addition.
+
+:::: {.show-code}
+::: {.code-typewriter}
+```{.python}
+import streamlit as st
+
+st.slider("Pick a number", 0, 10)
+```
+
+```{.python}
+import streamlit as st
+
+chosen_value = st.slider("Pick a number", 0, 10)
+```
+
+```{.python}
+import streamlit as st
+
+chosen_value = st.slider("Pick a number", 0, 10)
+
+st.write(f"Chosen value: {chosen_value}")
+```
+:::
 ::::
 
 ## Embedded Streamlit {.show-code}
@@ -562,6 +603,17 @@ This works with indented lists too
 ::::
 
 
+## Fade-in-then-out-lists
+
+And with numbered lists, where the numbers dim along with their points
+
+:::: {.show-code}
+::: {.focus-list}
+1. Arrivals join the queue
+2. A nurse becomes free
+3. The patient at the front is seen
+:::
+::::
 
 
 ## Code focus {.show-code}
@@ -593,6 +645,19 @@ x = np.random.normal(170, 10, 250)
 plt.hist(x)
 plt.show()
 ```
+
+## Python scratchpad
+
+Press **Y** at any point in the deck to bring up a Python window over the slides for a quick demonstration, then press **Esc** to dismiss it.
+
+Or add `.pyodide-try` to a Python code block for a button that opens the window with that code ready to run:
+
+::: {.show-code}
+```{.python .pyodide-try show-code="true"}
+waits = [12, 45, 7, 30]
+print(f"Mean wait: {sum(waits) / len(waits)} minutes")
+```
+:::
 
 ## Custom title slide layout
 

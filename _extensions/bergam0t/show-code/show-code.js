@@ -1,7 +1,7 @@
 // "View code" buttons (added by show-code.lua) open one shared overlay
 // showing the button's data-code text, with a copy button.
 (function () {
-  let overlay, codeEl, copyBtn, closeBtn, lastFocus;
+  let overlay, dialog, codeEl, copyBtn, closeBtn, lastFocus;
 
   function build() {
     overlay = document.createElement("div");
@@ -19,6 +19,7 @@
     // On <body>, not inside .reveal: the slides are scaled with a CSS
     // transform, and reveal.js's own `pre`/`button` styles would leak in.
     document.body.appendChild(overlay);
+    dialog = overlay.querySelector(".show-code-dialog");
     codeEl = overlay.querySelector("code");
     copyBtn = overlay.querySelector(".show-code-copy");
     closeBtn = overlay.querySelector(".show-code-close");
@@ -71,9 +72,19 @@
     }
   }
 
-  function open(text) {
+  function classes(btn) {
+    return (btn.dataset.class || "").split(/\s+/).filter(Boolean);
+  }
+
+  // The overlay is shared, so each opening resets it to the button's styling:
+  // classes on the overlay (so they can restyle the backdrop too), inline CSS
+  // on the dialog.
+  function open(btn) {
     if (!overlay) build();
-    codeEl.textContent = text;
+    overlay.className = "show-code-overlay";
+    overlay.classList.add(...classes(btn));
+    dialog.style.cssText = btn.dataset.style || "";
+    codeEl.textContent = btn.dataset.code;
     lastFocus = document.activeElement;
     overlay.hidden = false;
     window.addEventListener("keydown", onKey, true);
@@ -87,7 +98,8 @@
   }
 
   // Several marked divs on one slide each get a button; keep the first and
-  // give it all of their code, so a slide only ever shows one button.
+  // give it all of their code (and styling), so a slide only ever shows one
+  // button.
   function mergeButtons() {
     const bySlide = new Map();
     document.querySelectorAll(".reveal .show-code-btn").forEach((btn) => {
@@ -97,7 +109,12 @@
     });
     bySlide.forEach((buttons) => {
       if (buttons.length < 2) return;
-      buttons[0].dataset.code = buttons.map((b) => b.dataset.code).join("\n\n");
+      const first = buttons[0];
+      first.dataset.code = buttons.map((b) => b.dataset.code).join("\n\n");
+      const cls = [...new Set(buttons.flatMap(classes))].join(" ");
+      const style = [...new Set(buttons.map((b) => b.dataset.style).filter(Boolean))].join("; ");
+      if (cls) first.dataset.class = cls;
+      if (style) first.dataset.style = style;
       buttons.slice(1).forEach((b) => b.remove());
     });
   }
@@ -107,7 +124,7 @@
     if (!btn) return;
     e.preventDefault();
     e.stopPropagation();
-    open(btn.dataset.code);
+    open(btn);
   });
 
   if (document.readyState === "loading") {
