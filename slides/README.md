@@ -279,7 +279,7 @@ These include
 
 - Press 'q' to turn the mouse to/from a laser pointer.
 - Press 'w' to show every slide complete (all fragments and code steps), and again to step through them.
-- Press 'y' to open the Python scratchpad, and 'Esc' to close it.
+- Press 'u' to open the Python scratchpad, and 'Esc' to close it.
 - Press 'Ctrl+Shift+F' to search the slides.
 - Press 'a' to open the accessibility settings menu (font size, contrast and so on), and 't' for the transcript.
 - Press 'f' to put the slides into fullscreen

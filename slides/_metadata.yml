@@ -73,7 +73,7 @@ format:
 # fragment-toggle:
 #   key: "w"
 # pyodide-popup:
-#   key: "y"   # chalkboard also uses Y
+#   key: "u"
 # revealjs-a11y:
 #   menu:
 #     shortcut: "a"
@@ -99,6 +99,6 @@ filters:
   - code-fullscreen
   - bergam0t/code-line-style
   - bergam0t/code-typewriter # types the changes between versions of a code block
-  - bergam0t/pyodide-popup # Python scratchpad (Y) and {.python .pyodide-try} buttons
+  - bergam0t/pyodide-popup # Python scratchpad (U) and {.python .pyodide-try} buttons
   - bergam0t/show-code # "View code" button on slides marked {.show-code}
   - bergam0t/fragment-toggle # W switches every within-slide step on/off

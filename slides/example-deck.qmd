@@ -96,7 +96,7 @@ Aha! I'm secret notes.
 
 | Key | Does |
 |---|---|
-| **Y** | Python scratchpad (pyodide-popup) |
+| **U** | Python scratchpad (pyodide-popup) |
 | **W** | show or hide every step (fragment-toggle) |
 | **A** | accessibility menu |
 | **T** | transcript |
@@ -109,15 +109,15 @@ Reveal keeps one action per key, so two extensions on the same key means one sto
 
 ```yaml
 fragment-toggle:
-  key: "u"
-pyodide-popup:
   key: "i"
+pyodide-popup:
+  key: "1"
 revealjs-a11y:
   menu:
     shortcut: "a"
 ```
 
-Free keys: I, U and the digits 1 to 9.
+Free keys: I and the digits 1 to 9.
 
 
 ## No box {.no-box .show-code}
@@ -812,7 +812,7 @@ Now they arrive every 5 minutes *on average*, sampled from an exponential distri
 
 ## Python scratchpad
 
-Press **Y** at any point in the deck to bring up a Python window over the slides for a quick demonstration, then press **Esc** to dismiss it.
+Press **U** at any point in the deck to bring up a Python window over the slides for a quick demonstration, then press **Esc** to dismiss it.
 
 Or add `.pyodide-try` to a Python code block for a button that opens the window with that code ready to run:
 
