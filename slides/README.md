@@ -16,8 +16,30 @@ There are two decks in this folder:
 3. Clone it, then set up the Python environment: `cd slides` and `uv sync` (see "Setting up the Python environment" below). In VS Code, check the status bar shows `slides/.venv` as the Python interpreter; if not, run **Python: Select Interpreter** and pick it.
 4. Fill in `slides/key-session-details.md` (the session's aims and audience), and replace the top-level `README.md` with your session's details, including your repo's name in the slides link.
 5. Write the slides in `slides/slides.qmd`, using `example-deck.qmd` as a reference. Put code students will use in `code_examples/` and `exercises/` at the top level (see "Repository layout" below).
-6. Optional: once you no longer need them, delete `example-deck.qmd`, `_SECTION_example.qmd` and the demo images it uses (`assets/sample_*`, `assets/2025-06-25-*.png`, `diagrams/sample_*`).
-7. Push to `main`. The deck is published at `https://<owner>.github.io/<repo>/`.
+6. Push to `main`. The deck is published at `https://<owner>.github.io/<repo>/`.
+
+## Once the slides are finished
+
+Before sharing the repository with students:
+
+1. **Check the top-level `README.md`.** It's the first page students see. Check that:
+   - the slides link uses your repo's name and opens the deck;
+   - the learning objectives are filled in;
+   - every dataset is listed with its source and licence;
+   - the note at the top about making a session from this template has been removed.
+2. **Check the published deck.** Open `https://<owner>.github.io/<repo>/` and check:
+   - the latest version is live (the **Actions** tab shows whether the last run succeeded);
+   - the QR code on the title slide opens the deck.
+3. **Check the student code runs.** Run everything in `code_examples/` and `exercises/` from a fresh clone, outside `slides/.venv`, as students will.
+4. **Delete the example deck and its files:** `slides/example-deck.qmd`, `slides/_SECTION_example.qmd` and the demo images (`slides/assets/sample_*`, `slides/assets/2025-06-25-*.png`, `slides/diagrams/sample_*`). Search `slides/slides.qmd` for each image name first, in case you reused one.
+5. **Optional: delete the author-only folders** at the top level, so students see only what they need:
+   - `.vscode/` -- tells VS Code to use `slides/.venv`. Students won't have that environment, so they may see a warning about a missing interpreter.
+   - `.claude/` -- instructions for Claude Code when editing the slides.
+
+   Delete these only if no one will edit the slides again. Without `.vscode/`, the Preview button may use the wrong Python and fail to render. If you need them back, copy them from this template or restore them from the repo's git history.
+
+> [!WARNING]
+> Don't delete `.github/` or `slides/`. The published deck is rebuilt from them on every push to `main`. Without `.github/`, pushes stop updating the deck. Without `slides/`, the build fails. In both cases the last published version stays online, but you can't update it.
 
 ## Previewing and rendering
 
