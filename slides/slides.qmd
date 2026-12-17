@@ -1,0 +1,129 @@
+---
+title: "Module X: Module title"
+subtitle: "Session XX: Session title"
+author:
+    name: Session Lead, Coauthors
+tagline: "A short strapline"
+
+# Title slide options -- every key below is optional. The "Custom title
+# slide" table in README.md describes them all, and example-deck.qmd uses
+# most of them.
+
+# A slide before the title slide showing just these logos over the banner
+splash:
+  logos:
+    - image: "assets/nihr_logo_trimmed.png"
+      alt: "NIHR logo"
+      position: top-centre
+      height: "56px"
+    - image: "assets/hsma_logo_tall_tagline_trimmed.png"
+      alt: "HSMA logo - Learn, Apply, Implement"
+      position: bottom-centre
+      height: "600px"
+partner-logo: "assets/nihr_logo_trimmed.png"
+partner-logo-alt: "NIHR logo"
+partner-logo-plate: none # the NIHR logo is white - it vanishes on the default white plate
+qr-code: auto # QR code to this repo's GitHub Pages site; or give a URL
+qr-code-caption: "Get the slides"
+# title-countdown: true # top-left timer: true = 10 minutes, or e.g. 5 / "5:30"
+# title-video:
+#   youtube: "VIDEO_ID" # the ID after `watch?v=`
+#   autoplay: true
+#   muted: true
+# title-box-image:
+#   image: "assets/my_image.png"
+#   alt: "Description of the image"
+# title-media-a:
+#   image: "assets/my_image.png"
+#   alt: "Description of the image"
+# title-audio:
+#   src: "assets/my_audio.mp3"
+
+format:
+  live-revealjs:
+    pagetitle: "HSMA Session"
+    output-file: index.html # ensures picked up by github hosting
+# Shared styling, plugins and filters live in _metadata.yml -- nothing else
+# is needed here.
+---
+
+<!--
+For ready-made layouts (value boxes, code windows, stepping through code,
+fragments...), open example-deck.qmd and preview it, then click "View code"
+on any slide to copy its markdown. The published example deck:
+https://hsma-programme.github.io/hsma_quarto_slide_template/
+-->
+
+# Section title
+
+## Slide title
+
+Slide content goes here.
+
+
+# Exercise 1
+
+
+## {.slide data-menu-title="Exercise 1"}
+
+:::: {.columns}
+
+::: {.column width='60%'}
+::: {style='font-size: 75%;'}
+You will be working with the file `exercises/exercise_1.py`.
+:::
+:::
+
+::: {.column width='30%'}
+::: {.value-box icon="fa-solid fa-clock" icon-position="left" icon-size="2em" min-height="60px" font-size="0.8rem"}
+45 minutes <br>+ 10 minute break
+:::
+:::
+
+::::
+
+:::: {.columns}
+
+::: {.column width='60%'}
+::: {style='font-size: 70%;'}
+#### Part A
+1. First task
+1. Second task [(a hint, greyed out)]{style="color: lightgrey; font-size: 65%;"}
+1. Third task
+:::
+:::
+
+::: {.column width='40%'}
+::: {.fragment}
+::: {style='font-size: 65%; color: lightgrey;'}
+### Extensions
+
+- An extension task for anyone who finishes early
+:::
+:::
+:::
+
+::::
+
+::: {.notes}
+Speaker notes for the exercise.
+:::
+
+
+<!--
+Longer decks can be split into section files: put a section's slides in a
+`_SECTION_<topic>.qmd` file next to this one (no front matter needed), then
+include it where it belongs in the deck. Keep section files in this folder,
+not a subfolder -- see "Repository layout" in README.md.
+-->
+
+<!-- {{< include _SECTION_topic.qmd >}} -->
+
+
+# Summary
+
+## Key takeaways
+
+- First key point
+- Second key point
+- Third key point

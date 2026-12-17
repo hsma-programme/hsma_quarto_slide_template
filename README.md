@@ -1,221 +1,35 @@
-# HSMA Quarto Slide Template
+> **Making a session from this template?** Follow the checklist in [slides/README.md](slides/README.md),
+> then replace this README with your session's details: it's the page students see when they open the
+> repository. To see what the slides can do, browse the
+> [example deck](https://hsma-programme.github.io/hsma_quarto_slide_template/).
 
-This provides a starting point for making HSMA slides using the Quarto platform.
+# HSMA - Session XX - Session title
 
-Make your changes to the `slides.qmd` file.
+## Slides
 
-Preview it locally with `quarto preview slides.qmd`, or render the full deck with `quarto render --output-dir docs` (always pass `--output-dir` explicitly -- see "Publishing" below for why).
+<a href="https://hsma-programme.github.io/REPO-NAME/"><img src="https://img.shields.io/static/v1?label=Slides&message=Click+here+to+view+the+slides+for+this+session&color=%238f0000&style=for-the-badge" alt="Slides - Click here to view the slides for this session"></a>
 
-To publish, push to `main`. A GitHub Actions workflow renders the deck and puts it on GitHub Pages at `https://<owner>.github.io/<repo>/`. A new repo made from this template needs one setting changed first -- see "Publishing" below.
+<!-- Optional: link to the relevant HSMA book
+## Book
 
-## Setting up the Python environment
+<a href="https://BOOK-URL/"><img src="https://img.shields.io/static/v1?label=Book&message=Click+here+to+view+the+relevant+HSMA+book&color=%23782828&style=for-the-badge&logo=mdbook" alt="Book - Click here to view the relevant HSMA book"></a>
+-->
 
-The deck executes Python code cells, so Quarto needs a Python environment with Jupyter available. Dependencies are declared in `pyproject.toml` and pinned in `uv.lock`, managed with [uv](https://docs.astral.sh/uv/).
+## Learning objectives
 
-```bash
-uv sync
-```
+At the end of this session, you should be able to:
 
-That creates a `.venv` in the project folder with everything needed: the Jupyter stack that executes the code cells, `pyyaml` for the docs cleanup hook, and `plotly`/`pandas` for the example cells that actually run at render time. Then render with:
+- ...
+- ...
 
-```bash
-uv run quarto render --output-dir docs
-```
+## What's in this repository
 
-### If the render can't find your packages
-
-Quarto picks its own Python interpreter, and if it picks the wrong one you'll get errors like `ModuleNotFoundError: No module named 'nbformat'` or a plotly complaint about missing numpy/pandas — even though `uv sync` installed them. Two causes worth knowing:
-
-- **A different environment is already active.** If you have a conda env or another venv activated, `VIRTUAL_ENV` points at it and Quarto will use that instead of `.venv`. `uv` warns about this (`does not match the project environment path .venv`). Deactivate it, or open a fresh terminal, before rendering.
-- **Quarto isn't finding `.venv` at all.** Point it at the interpreter explicitly:
-
-  ```bash
-  export QUARTO_PYTHON="$PWD/.venv/Scripts/python.exe"   # Windows
-  export QUARTO_PYTHON="$PWD/.venv/bin/python"           # macOS / Linux
-  ```
-
-Rendering from VS Code's Quarto preview generally picks up the project `.venv` on its own.
-
-Note that only `{python}` cells marked `eval: true` run at render time. Code in `{pyodide}` and `{stlite-python}` cells (matplotlib, numpy, streamlit) runs in the reader's browser, so those packages don't need to be installed locally.
-
-## Notes
-
-After making any changes to the *custom.scss* file (or *title-slide.scss*), close any quarto preview windows and/or terminals you have open, then start the preview from scratch. Updates will not be pulled through when saving the updated file or re-clicking on preview, even if the page appears to reload.
-
-## Publishing
-
-`.github/workflows/publish.yml` publishes the deck. On every push to `main` it installs Quarto and the Python environment from `uv.lock`, runs `quarto render --output-dir docs`, and deploys `docs/` to GitHub Pages. It also renders (without deploying) on pull requests, so a change that breaks the render shows up as a failed check before you merge. You can re-run it by hand from the Actions tab ("Publish slides" → "Run workflow").
-
-**One-time setup for a new repo made from this template:** go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. Until you do, the workflow's "Configure Pages" step fails with an error saying Pages isn't enabled. Change the setting, then re-run the workflow.
-
-`docs/` is now just a local build folder. It's in `.gitignore`, so don't commit it. Render into it locally when you want to check exactly what will be published.
-
-CI runs the deck's `{python}` cells itself (`_freeze/` is gitignored, so nothing is reused from your machine). That's fine for quick cells like the examples here. If your deck has slow cells, or cells that need data that isn't in the repo, remove `/_freeze/` from `.gitignore`, render locally, and commit `_freeze/`. Quarto then reuses those results in CI and only re-runs a cell's document when its source changes.
-
-### What gets published
-
-Quarto's default (non-website) project type copies the **entire project directory** into `docs/` on every render, and it ignores `.gitignore`. Left alone, `docs/` fills up with your source files, `data/` folders, `__pycache__/`, lockfiles and multi-megabyte Jupyter intermediates — all of which get published. `_docs_cleanup.py`, wired in as a `post-render` hook in `_quarto.yml`, is what stops that: after each render it deletes everything in `docs/` that isn't on the `docs-keep` allowlist. It runs in the workflow too, so this list is exactly what goes onto the site.
-
-To customise it for your deck, **edit the `docs-keep:` list in `_quarto.yml`, not the Python**. Add any folder your deck links to at runtime (extra images, PDFs, data files, handouts). If you drop something the deck actually needs, the deck breaks silently on the published site — so render locally, open `docs/index.html` and click through after changing the list.
-
-Also in `_quarto.yml`, the `render:` list names the deck's entry file. If you rename `slides.qmd`, update it to match.
-
-**Always render with `quarto render --output-dir docs` (not bare `quarto render`), and don't add `output-dir` to `_quarto.yml`.** Setting it in the YAML instead of the command line breaks `quarto preview` of a single ad-hoc file not in `render:` — e.g. previewing one `_SECTION_*.qmd` on its own (see "Fast iteration on a single section" below): Quarto anchors the preview server at `output-dir` even though the previewed file's own output still lands at the project root, so the browser gets a broken 404. See `_docs_cleanup.py`'s docstring for the full explanation.
-
-### Troubleshooting
-
-**`docs/` is still full of junk after a render.** Check for a leftover `quarto preview` process first — a background watcher will keep re-triggering the full-directory copy on every file save, independent of the cleanup hook, and it looks exactly like the fix not working. On Windows: `tasklist | findstr /i "quarto deno"`. Elsewhere: `ps aux | grep quarto`.
-
-**`.quartoignore` doesn't help.** It only applies to `quarto use template` scaffolding and has no effect on `quarto render`.
-
-**The workflow failed.** Open the failed run in the Actions tab and expand the red step. "Configure Pages" failing means the one-time Pages setting above hasn't been changed. "Install Python environment" failing with a lockfile error means `pyproject.toml` was edited without re-running `uv lock`. "Render" failing is the same error you'd get rendering locally.
-
-### Moving an existing deck over
-
-Decks made from an older copy of this template commit `docs/` and publish it with "Deploy from a branch". To switch one over:
-
-1. Copy `.github/workflows/publish.yml` from this template into the deck's repo.
-2. Add `/docs/` to `.gitignore` and run `git rm -r --cached docs` (this untracks it but leaves your local copy).
-3. Check the deck renders from a fresh `uv sync` -- CI won't have anything that's only on your machine.
-4. Commit and push to `main`, then switch **Settings → Pages → Source** to **GitHub Actions** and re-run the workflow. The old site keeps being served until the first successful deploy replaces it.
-
-**The cleanup did nothing and printed a warning.** That's deliberate — if `docs-keep` is missing or empty, the script refuses to guess what's safe to delete rather than emptying your output folder.
-
-## Fast iteration on a single section
-
-Shared format/theme/plugin config lives in `_metadata.yml`, which Quarto
-merges into every document in the project -- so a single section can be
-rendered/previewed standalone with the full live-revealjs styling, without
-duplicating the header and without rebuilding the whole deck. Both of these
-work (including the VS Code "Preview" button/CodeLens, which runs the bare
-form):
-
-```
-quarto preview _SECTION_foo.qmd
-quarto preview _SECTION_foo.qmd --output-dir _preview
-```
-
-The bare form renders next to the source at the project root (gitignored:
-`_SECTION_*.html`, `_SECTION_*/*`). `--output-dir _preview` (also
-gitignored) tidies that away into one folder if you'd rather. Either way,
-never pass `--output-dir docs` for a section preview -- that's the real
-published output, and the post-render cleanup hook runs against whatever
-`--output-dir` you point it at.
-
-Splitting a deck's content into `_SECTION_*.qmd` files also lets multiple
-decks share the same pool of sections: give each deck its own `slides_*.qmd`
-(only `title`/`subtitle`/`author`/deck-specific front matter -- no
-`output-dir` key, see above), then `{{< include >}}` the subset of sections
-it needs. Give the extra deck its own `_quarto-<name>.yml` project profile
-(https://quarto.org/docs/projects/profiles.html) overriding `project.render`
-(and its own `docs-keep`, since a second deck's output files shouldn't be on
-the first deck's allowlist or vice versa), and always render it with
-`quarto render --profile <name> --output-dir docs_<name>`.
-
-The publish workflow only uploads `docs/`, so to publish the extra deck too,
-add steps to `publish.yml` after "Render": render the second deck with the
-command above, then move its output inside the first deck's
-(`mv docs_<name> docs/<name>`), so it's served at
-`https://<owner>.github.io/<repo>/<name>/`. Add `/docs_*/` to `.gitignore`
-as well.
-
-## "View code" buttons
-
-The [show-code](https://github.com/bergam0t/quarto-show-code) filter (`_extensions/bergam0t/show-code/`) adds a **View code** button to a slide, which opens an overlay with the markdown that built it and a copy button. The example slides use it so people can lift each feature straight into their own deck. Mark what to show in one of two ways:
-
-- `## Slide title {.show-code}` shows the whole slide, heading included (with `.show-code` removed).
-- A `::: {.show-code}` div shows just what's inside it. The div itself is removed when rendering, so it doesn't change the slide's layout. Give it one more colon than any div inside it (e.g. `:::: {.show-code}` around a `:::` div).
-
-The code shown is the original `.qmd` text, so it includes things that don't appear on the slide, such as `#| echo: false` cell options and `{{< include >}}` shortcodes. To get this, the filter re-reads the source files and matches up the marked divs and headings in order. If it ever prints a `show-code warning` about mismatched counts, look for a `.show-code` marker somewhere Pandoc doesn't treat as a div or heading.
-
-## Custom title slide
-
-The first slide of the deck is generated from `title-slide.html` (a Quarto/Pandoc
-`template-partials` file) and styled by `title-slide.scss`. It is driven entirely by YAML
-frontmatter keys at the top of `slides.qmd`:
-
-| Key | Purpose |
+| Folder | What it's for |
 |---|---|
-| `title`, `subtitle` | Module / session heading text |
-| `author` | As standard; the author name is coloured on the title slide |
-| `tagline` | Short strapline shown under the author name |
-| `splash` | Adds a slide *before* the title slide showing only `logos` (a list of `image:`/`alt:`, each with an optional `position:` of `top-left`/`top-centre`/`top-right`/`bottom-left`/`bottom-centre`/`bottom-right` — omit to put it in a centred row — optional `height:`, e.g. `"80px"`, and optional `countdown:` — see below) over the banner. Uses the title slide's background unless `background:` is set |
-| `partner-logo`, `partner-logo-alt` | Logo shown on a white plate, top-right |
-| `partner-logo-plate` | `none` (no plate) or `dark` (dark scrim) — for white logos, which vanish on the default white plate |
-| `title-box-image` | Image just above the title text box, always the same width as the box, height following the image. `image:` + `alt:`, or `placeholder: true` for an empty dashed box |
-| `title-image` | Small image/GIF (or `video:`) shown above the title text |
-| `title-media-a` | A single image/video panel, top-left of the slide. `position: right` moves it to the right-hand column under the partner logo (the QR code moves down to make room); `bare: true` drops the shadow box (useful for transparent logos) |
-| `title-countdown` | Countdown timer, top-left of the slide — see below |
-| `title-video` | Video panel, bottom-right (shares that corner with `title-media` — use one or the other). `youtube:` (the video ID after `watch?v=`; unlisted videos work) or `video:` (a file), plus optional `autoplay: true`, `muted: true`, `loop: true`, `no-controls: true` (hides the player controls and ignores the mouse, so YouTube's hover overlay never appears — but you can't click to pause/unmute; for YouTube it also shows the video's thumbnail for the first ~3.5s on the slide, covering the title/buttons overlay YouTube always flashes when playback starts — the delay is in `title-slide.scss`) and `poster:` for files; or `image:`; or `placeholder: true` for an empty dashed box |
-| `title-media` | A list of image/video panels, bottom-right of the slide |
-| `qr-code`, `qr-code-caption` | QR code (right-hand side) to the hosted deck, with an optional caption underneath. `qr-code: auto` works out the URL; `qr-code: "https://..."` uses that URL — see below |
-| `title-audio` | `src:` (plus optional `loop: true`) — audio that starts each time the title slide is shown and stops when you navigate away |
+| `code_examples/` | The code shown on the slides, so you can run it and experiment |
+| `exercises/` | Starter code for the exercises |
+| `slides/` | The source used to build the slides. You don't need anything in here |
 
-Every key is optional — a deck that sets none of them gets the original plain centred
-title/author layout. Each media slot accepts `image:` (GIFs work fine) or `video:`, plus
-optional `poster:` and `autoplay: true`.
+## Dataset sources
 
-The QR code image, `assets/slides_qr.svg`, is regenerated before every render by
-`_make_slides_qr.py` (a `pre-render` hook in `_quarto.yml`) from the deck header's `qr-code:`.
-With `qr-code: auto`, a deck made from this template automatically points at its *own* GitHub
-Pages site: `https://<owner>.github.io/<repo>/`, worked out from the `origin` git remote, or the
-custom domain in `docs/CNAME` (from a deck that used to commit `docs/`). If you've set a custom domain in **Settings → Pages**, give the URL explicitly. If the deck is hosted somewhere else — e.g. you work from a
-personal fork but the organisation's copy is the published one — give the URL instead:
-`qr-code: "https://hsma-programme.github.io/my-deck/"`. The script needs the `segno` package (in
-`pyproject.toml`; `uv sync` installs it); without it the render still works but the QR code isn't
-updated.
-
-`title-countdown:` shows a countdown timer, in the HSMA Display font, top-left of the title
-slide — handy for a "starting in…" or break timer. (`countdown:` on a splash logo does the same,
-hanging off the right-hand side of that logo.) `true` counts down 10 minutes; give a number of minutes (`5`, `2.5`) or `"m:ss"`
-(`"5:30"`) for other lengths. It starts the first time its slide is reached and then keeps time
-while you move around the deck; click it to pause/resume and double-click to restart. At zero it
-shows `0:00` and pulses. Reloading the page resets it. The script is
-`resources/countdown.html`.
-
-`title-video` and `title-audio` start/stop with the slide (reveal.js `data-autoplay`):
-playback restarts from the beginning each time the title slide is shown and pauses as
-soon as you leave it (a YouTube video resumes where it paused rather than restarting). Browsers block sound until the viewer has interacted with the page,
-so audio plays reliably when you arrive on the title slide by advancing from the splash
-slide, but may stay silent if the page is loaded or refreshed directly on the title slide.
-A YouTube `title-video` does start in that case: reveal.js's own "play" would arrive before
-the YouTube player has loaded, so `resources/youtube-autoplay.html` waits for the player to
-report ready and starts it then.
-
-If a deck needs a fully hand-built title slide, add `data-visibility: hidden` to
-`title-slide-attributes` to hide the generated one, then build your own slide using the
-`.hsma-title` class together with the `.hsma-ts-*` slot classes (`.hsma-ts-text`,
-`.hsma-ts-media-a`, `.hsma-ts-partner`, `.hsma-ts-title-image`, `.hsma-ts-video`, `.hsma-ts-media-row`) to reuse
-the same styling — see the "Custom title slide layout" slide in `slides.qmd` for an example.
-
-
-## Installed extensions
-
-Various extensions have been pre-installed for convenience.
-
-These include
-
-- [quarto-stlite](https://github.com/bergam0t/quarto-stlite) (a fork of [whitphx/quarto-stlite](https://github.com/whitphx/quarto-stlite)) for embedding interactive streamlit apps. Each app only loads when its slide is near, and is capped at 675px tall (`stlite: max-height:` in `_metadata.yml`)
-- [focus-list](https://github.com/bergam0t/quarto-focus-list) for `{.focus-list}` lists that dim earlier points as you step through
-- [value-box](https://github.com/bergam0t/quarto-value-box) for styled value boxes
-- [show-code](https://github.com/bergam0t/quarto-show-code) for the **View code** buttons (see above)
-- [code-line-style](https://github.com/bergam0t/quarto-code-line-style) (a fork of [EmilHvitfeldt/quarto-code-line-style](https://github.com/EmilHvitfeldt/quarto-code-line-style)) for dimming, highlighting and stepping through lines of code
-- [code-typewriter](https://github.com/bergam0t/quarto-code-typewriter) for typing out the changes between versions of a code block
-- [fragment-toggle](https://github.com/bergam0t/quarto-fragment-toggle) so readers can switch off every within-slide step and see each slide complete
-- [deck-search](https://github.com/bergam0t/quarto-deck-search) for a Search tab in the slide menu that copes with code
-- [pyodide-popup](https://github.com/bergam0t/quarto-pyodide-popup) for a Python scratchpad over the slides, and `{.python .pyodide-try}` "Try it" buttons
-- [gif-control](https://github.com/bergam0t/quarto-gif-control) to make a GIF play once (`![](reaction.gif){.play-once}`) or a set number of times (`{gif-plays=3}`) and then hold its last frame. Needs the deck served over HTTP (`quarto preview` or GitHub Pages), not opened as a file
-- [quarto-verticator](https://github.com/Martinomagnifico/quarto-verticator) for visibility and easy navigation of vertical slide stacks
-- [reveal-header](https://github.com/shafayetShafee/reveal-header) for adding a header
-
-
-## Useful shortcuts
-
-- Press 'q' to turn the mouse to/from a laser pointer.
-- Press 'a' to show every slide complete (all fragments and code steps), and again to step through them.
-- Press 'y' to open the Python scratchpad, and 'Esc' to close it.
-- Press 'Ctrl+Shift+F' to search the slides.
-- Press 'v' to open the accessibility settings menu (font size, contrast and so on).
-- Press 'f' to put the slides into fullscreen
-- Press 's' to bring up the speaker view
-- Hold 'Alt' and click somewhere on the slide to zoom in. Click again while holding 'Alt' to return to the original zoom level.
+<!-- List each dataset used in the exercises, with its source and licence. -->

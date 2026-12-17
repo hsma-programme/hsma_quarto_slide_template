@@ -1,0 +1,15 @@
+# Splitting a deck into files
+
+This deck's slide content can be split into separate `_SECTION_*.qmd` files
+next to `slides.qmd` and pulled into it with `{{< include >}}` --
+see the `include` line near the end of `example-deck.qmd` for how this file is wired in, and the "Fast
+iteration on a single section" note in README.md for how to preview a
+section like this one on its own.
+
+Keep section files in the same folder as `slides.qmd`, not in a subfolder: Quarto resolves the
+image and include paths inside an included file from the deck's folder, so a section in a
+subfolder would break either in its own preview or in the full deck.
+
+## Here's a sample slide
+
+You can see that while there are a few quirks, the separate slides can display primarily as they will in the final deck.

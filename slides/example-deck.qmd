@@ -92,6 +92,34 @@ Aha! I'm secret notes.
 :::
 
 
+## Keyboard shortcuts and changing them {.show-code}
+
+| Key | Does |
+|---|---|
+| **U** | Python scratchpad (pyodide-popup) |
+| **W** | show or hide every step (fragment-toggle) |
+| **A** | accessibility menu |
+| **T** | transcript |
+| **Q** | laser pointer |
+| **Ctrl+Shift+F** | search the slides |
+| **F**, **S**, **M** | fullscreen, speaker view, menu |
+| **?** | list every key |
+
+Reveal keeps one action per key, so two extensions on the same key means one stops working. Press **?**: if an extension is missing from the list, its key was taken. To move one, set `key:` in `_metadata.yml`:
+
+```yaml
+fragment-toggle:
+  key: "i"
+pyodide-popup:
+  key: "1"
+revealjs-a11y:
+  menu:
+    shortcut: "a"
+```
+
+Free keys: I and the digits 1 to 9.
+
+
 ## No box {.no-box .show-code}
 
 Use the {.no-box} syntax next to your slide title to remove the background grey box.
@@ -539,8 +567,10 @@ px.scatter(x=[1,2,3], y=[2,3,4])
 
 ## Importing code snippets from files {.show-code}
 
+Include paths are relative to the `slides/` folder, so `../` reaches the student-facing folders (`code_examples/`, `exercises/`) at the top of the repo.
+
 ```{python}
-{{< include code_examples/code_example_1.py >}}
+{{< include ../code_examples/code_example_1.py >}}
 ```
 
 
@@ -548,7 +578,7 @@ px.scatter(x=[1,2,3], y=[2,3,4])
 
 ```{python}
 #| eval: true
-{{< include code_examples/code_example_1.py >}}
+{{< include ../code_examples/code_example_1.py >}}
 ```
 
 
@@ -782,7 +812,7 @@ Now they arrive every 5 minutes *on average*, sampled from an exponential distri
 
 ## Python scratchpad
 
-Press **Y** at any point in the deck to bring up a Python window over the slides for a quick demonstration, then press **Esc** to dismiss it.
+Press **U** at any point in the deck to bring up a Python window over the slides for a quick demonstration, then press **Esc** to dismiss it.
 
 Or add `.pyodide-try` to a Python code block for a button that opens the window with that code ready to run:
 
@@ -939,12 +969,14 @@ class and the `.hsma-ts-*` slot classes shown below:
 
 
 <!--
-This template demonstrates splitting a deck into root-level `_SECTION_*.qmd`
-files and pulling them in with `{{< include >}}`. Starting a new deck from
-this template? Follow the same pattern: put a section's slides in their own
-`_SECTION_<topic>.qmd` file (no front matter needed -- shared styling comes
-from `_metadata.yml`), then include it below in delivery order. See
-`_SECTION_example.qmd` and README.md for more.
+This template demonstrates splitting a deck into `_SECTION_*.qmd` files that
+sit next to this file and pulling them in with `{{< include >}}`. Starting a
+new deck from this template? Follow the same pattern: put a section's slides
+in their own `_SECTION_<topic>.qmd` file in this folder (no front matter
+needed -- shared styling comes from `_metadata.yml`), then include it below in
+delivery order. Keep section files in this folder rather than a subfolder --
+see "Repository layout" in README.md for why. See `_SECTION_example.qmd` for
+an example.
 -->
 
 {{< include _SECTION_example.qmd >}}
@@ -957,7 +989,7 @@ from `_metadata.yml`), then include it below in delivery order. See
 
 Students coming back to a deck as reference material can:
 
-- press **A** (or **Tools → Show all steps** in the ☰ menu) to show every slide complete, with no fragments or code steps to click through
+- press **W** (or **Tools → Show all steps** in the ☰ menu) to show every slide complete, with no fragments or code steps to click through
 - press **Ctrl+Shift+F** (or the **Search** tab in the ☰ menu) to find a slide, e.g. the one with `st.session_state` on it
 
 Link straight to the all-steps version from a course page by adding `?fragments=false` to the deck's URL:
@@ -972,4 +1004,4 @@ Link straight to the all-steps version from a course page by adding `?fragments=
 - **Check each slide still makes sense when it's complete.** With steps off, a slide shows everything at once, including an answer you reveal on a click. If an exercise's answer should stay hidden until the session, keep it on its own slide.
 - **Fragments that disappear again stay hidden.** `fade-out`, `current-visible` and the code focus slide's `.current-only` fragments are hidden, as they would be at the end of the slide, so don't put anything students need to keep in them.
 - **Code steps are merged.** A `code-line-style` block with several steps highlights every step's lines at once, and a typewriter block shows its final version, with its captions as a numbered list.
-- **The choice is remembered in each browser.** If the deck opens with all steps shown when you come to present, a notice says so: press **A** to step through again.
+- **The choice is remembered in each browser.** If the deck opens with all steps shown when you come to present, a notice says so: press **W** to step through again.
