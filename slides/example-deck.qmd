@@ -92,6 +92,34 @@ Aha! I'm secret notes.
 :::
 
 
+## Keyboard shortcuts and changing them {.show-code}
+
+| Key | Does |
+|---|---|
+| **Y** | Python scratchpad (pyodide-popup) |
+| **W** | show or hide every step (fragment-toggle) |
+| **A** | accessibility menu |
+| **T** | transcript |
+| **Q** | laser pointer |
+| **Ctrl+Shift+F** | search the slides |
+| **F**, **S**, **M** | fullscreen, speaker view, menu |
+| **?** | list every key |
+
+Reveal keeps one action per key, so two extensions on the same key means one stops working. Press **?**: if an extension is missing from the list, its key was taken. To move one, set `key:` in `_metadata.yml`:
+
+```yaml
+fragment-toggle:
+  key: "u"
+pyodide-popup:
+  key: "i"
+revealjs-a11y:
+  menu:
+    shortcut: "a"
+```
+
+Free keys: I, U and the digits 1 to 9.
+
+
 ## No box {.no-box .show-code}
 
 Use the {.no-box} syntax next to your slide title to remove the background grey box.
@@ -961,7 +989,7 @@ an example.
 
 Students coming back to a deck as reference material can:
 
-- press **A** (or **Tools → Show all steps** in the ☰ menu) to show every slide complete, with no fragments or code steps to click through
+- press **W** (or **Tools → Show all steps** in the ☰ menu) to show every slide complete, with no fragments or code steps to click through
 - press **Ctrl+Shift+F** (or the **Search** tab in the ☰ menu) to find a slide, e.g. the one with `st.session_state` on it
 
 Link straight to the all-steps version from a course page by adding `?fragments=false` to the deck's URL:
@@ -976,4 +1004,4 @@ Link straight to the all-steps version from a course page by adding `?fragments=
 - **Check each slide still makes sense when it's complete.** With steps off, a slide shows everything at once, including an answer you reveal on a click. If an exercise's answer should stay hidden until the session, keep it on its own slide.
 - **Fragments that disappear again stay hidden.** `fade-out`, `current-visible` and the code focus slide's `.current-only` fragments are hidden, as they would be at the end of the slide, so don't put anything students need to keep in them.
 - **Code steps are merged.** A `code-line-style` block with several steps highlights every step's lines at once, and a typewriter block shows its final version, with its captions as a numbered list.
-- **The choice is remembered in each browser.** If the deck opens with all steps shown when you come to present, a notice says so: press **A** to step through again.
+- **The choice is remembered in each browser.** If the deck opens with all steps shown when you come to present, a notice says so: press **W** to step through again.

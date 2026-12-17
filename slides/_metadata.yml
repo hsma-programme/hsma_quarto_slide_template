@@ -68,8 +68,15 @@ format:
       slide-change-cue:
         visual: false
         audio: false
-      menu:
-        shortcut: "v" # the default, "a", is fragment-toggle's key (show all steps)
+# Keys: each extension has a `key:` option, and Reveal keeps one action per key,
+# so a clash silently breaks one of them (press ? to check). Uncomment to change.
+# fragment-toggle:
+#   key: "w"
+# pyodide-popup:
+#   key: "y"   # chalkboard also uses Y
+# revealjs-a11y:
+#   menu:
+#     shortcut: "a"
 # Cap embedded Streamlit apps' height; taller apps scroll inside their frame
 # (see bergam0t/quarto-stlite's README for the lazy-loading options)
 stlite:
@@ -94,4 +101,4 @@ filters:
   - bergam0t/code-typewriter # types the changes between versions of a code block
   - bergam0t/pyodide-popup # Python scratchpad (Y) and {.python .pyodide-try} buttons
   - bergam0t/show-code # "View code" button on slides marked {.show-code}
-  - bergam0t/fragment-toggle # A switches every within-slide step on/off
+  - bergam0t/fragment-toggle # W switches every within-slide step on/off

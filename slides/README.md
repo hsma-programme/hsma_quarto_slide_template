@@ -278,10 +278,11 @@ These include
 ## Useful shortcuts
 
 - Press 'q' to turn the mouse to/from a laser pointer.
-- Press 'a' to show every slide complete (all fragments and code steps), and again to step through them.
+- Press 'w' to show every slide complete (all fragments and code steps), and again to step through them.
 - Press 'y' to open the Python scratchpad, and 'Esc' to close it.
 - Press 'Ctrl+Shift+F' to search the slides.
-- Press 'v' to open the accessibility settings menu (font size, contrast and so on).
+- Press 'a' to open the accessibility settings menu (font size, contrast and so on), and 't' for the transcript.
 - Press 'f' to put the slides into fullscreen
 - Press 's' to bring up the speaker view
+- Press '?' to list every key. To change an extension's key, set `key:` in `_metadata.yml` (see the 'Keyboard shortcuts' slide in example-deck.qmd).
 - Hold 'Alt' and click somewhere on the slide to zoom in. Click again while holding 'Alt' to return to the original zoom level.
