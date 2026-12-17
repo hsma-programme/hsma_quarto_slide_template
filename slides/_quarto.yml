@@ -52,9 +52,7 @@ docs-keep:
   - title-slide.scss
   - title-slide.html
   - _brand.yml
-  - code_examples
   - fullscreen
-  - sample_code
 
 
 format:

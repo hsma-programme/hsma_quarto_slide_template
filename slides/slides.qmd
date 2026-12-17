@@ -539,8 +539,10 @@ px.scatter(x=[1,2,3], y=[2,3,4])
 
 ## Importing code snippets from files {.show-code}
 
+Include paths are relative to the `slides/` folder, so `../` reaches the student-facing folders (`code_examples/`, `exercises/`) at the top of the repo.
+
 ```{python}
-{{< include code_examples/code_example_1.py >}}
+{{< include ../code_examples/code_example_1.py >}}
 ```
 
 
@@ -548,7 +550,7 @@ px.scatter(x=[1,2,3], y=[2,3,4])
 
 ```{python}
 #| eval: true
-{{< include code_examples/code_example_1.py >}}
+{{< include ../code_examples/code_example_1.py >}}
 ```
 
 
@@ -939,12 +941,14 @@ class and the `.hsma-ts-*` slot classes shown below:
 
 
 <!--
-This template demonstrates splitting a deck into root-level `_SECTION_*.qmd`
-files and pulling them in with `{{< include >}}`. Starting a new deck from
-this template? Follow the same pattern: put a section's slides in their own
-`_SECTION_<topic>.qmd` file (no front matter needed -- shared styling comes
-from `_metadata.yml`), then include it below in delivery order. See
-`_SECTION_example.qmd` and README.md for more.
+This template demonstrates splitting a deck into `_SECTION_*.qmd` files that
+sit next to this file and pulling them in with `{{< include >}}`. Starting a
+new deck from this template? Follow the same pattern: put a section's slides
+in their own `_SECTION_<topic>.qmd` file in this folder (no front matter
+needed -- shared styling comes from `_metadata.yml`), then include it below in
+delivery order. Keep section files in this folder rather than a subfolder --
+see "Repository layout" in README.md for why. See `_SECTION_example.qmd` for
+an example.
 -->
 
 {{< include _SECTION_example.qmd >}}

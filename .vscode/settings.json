@@ -1,8 +1,12 @@
 {
     "files.readonlyInclude": {
-        "docs/**": true
+        "slides/docs/**": true
     },
-    "python.defaultInterpreterPath": "c:\\HSMA\\hsma_quarto_slide_template\\.venv\\Scripts\\python.exe",
+    // The slide-build environment (`cd slides && uv sync`). VS Code's Quarto
+    // Preview button runs Quarto with whichever interpreter is selected here.
+    // macOS/Linux: select slides/.venv/bin/python once via
+    // "Python: Select Interpreter".
+    "python.defaultInterpreterPath": "${workspaceFolder}/slides/.venv/Scripts/python.exe",
     // "files.exclude": {
     //     "docs/sections": true
     // },

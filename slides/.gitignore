@@ -1,0 +1,38 @@
+# Build artefacts of the slide deck. Paths starting with / are relative to
+# this slides/ folder.
+
+/.quarto/
+/.venv/
+/.luarc.json
+
+# Jupyter engine intermediates. The second rule catches the numbered
+# variants (slides.quarto_ipynb_1, _2, ...) that Quarto leaves behind.
+**/*.quarto_ipynb
+**/*.quarto_ipynb_*
+
+_quarto_internal_scss_error.scss
+
+# The freeze cache is a local build artefact -- it is rebuilt on render.
+/_freeze/
+/docs/_freeze/
+
+# The rendered deck. GitHub Actions builds and publishes it on every push to
+# main (.github/workflows/publish.yml), so it is never committed -- a local
+# `quarto render --output-dir docs` is just for checking the output.
+/docs/
+
+# scratch output dir for single-section preview renders, e.g.
+# quarto preview _SECTION_foo.qmd --output-dir _preview
+_preview/
+
+_SECTION_*.html
+
+# Render output that lands next to the source (section previews, and
+# `quarto preview slides.qmd`).
+/_SECTION_*/
+/slides_files/
+
+# `quarto preview slides.qmd` (and VS Code's Preview button) render without
+# --output-dir, so the deck's `output-file: index.html` lands here as a stray
+# copy.
+/index.html

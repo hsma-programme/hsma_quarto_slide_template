@@ -9,7 +9,9 @@
 # Until that's set, the "Configure Pages" step fails with an error about Pages
 # not being enabled. Re-run the workflow after changing the setting.
 #
-# docs/ is built here and is NOT committed -- see "Publishing" in README.md.
+# The deck's source lives in slides/; every build step runs there. Its output,
+# slides/docs/, is built here and is NOT committed -- see "Publishing" in
+# slides/README.md.
 
 name: Publish slides
 
@@ -32,6 +34,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: slides
     steps:
       - uses: actions/checkout@v7
 
@@ -51,7 +56,7 @@ jobs:
       - name: Render
         run: uv run quarto render --output-dir docs
         env:
-          QUARTO_PYTHON: ${{ github.workspace }}/.venv/bin/python
+          QUARTO_PYTHON: ${{ github.workspace }}/slides/.venv/bin/python
 
       - name: Configure Pages
         if: github.event_name != 'pull_request'
@@ -61,7 +66,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
-          path: docs
+          path: slides/docs
 
   deploy:
     if: github.event_name != 'pull_request'
