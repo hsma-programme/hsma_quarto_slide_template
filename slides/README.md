@@ -4,9 +4,24 @@ This provides a starting point for making HSMA slides using the Quarto platform.
 
 Everything that builds the slides lives in this `slides/` folder, which is the Quarto project. The top level of the repository is for students -- see "Repository layout" below.
 
-Make your changes to the `slides.qmd` file (in this folder).
+There are two decks in this folder:
 
-Preview it locally with VS Code's Quarto **Preview** button, or `quarto preview slides.qmd` from inside `slides/`. Render the full deck with `quarto render --output-dir docs`, also from inside `slides/` (always pass `--output-dir` explicitly -- see "Publishing" below for why). The rendered deck lands in `slides/docs/`.
+- **`slides.qmd`** -- a blank starter deck with the title slide, an exercise slide and a summary slide ready to fill in. This is your session's deck, published as `index.html`.
+- **`example-deck.qmd`** -- a tour of everything the template can do. Preview it (or browse the [published example deck](https://hsma-programme.github.io/hsma_quarto_slide_template/)) and click **View code** on any slide to copy its markdown into your deck.
+
+## Starting a new session from this template
+
+1. On GitHub, click **Use this template** → **Create a new repository**.
+2. In the new repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions** (see "Publishing" below).
+3. Clone it, then set up the Python environment: `cd slides` and `uv sync` (see "Setting up the Python environment" below). In VS Code, check the status bar shows `slides/.venv` as the Python interpreter; if not, run **Python: Select Interpreter** and pick it.
+4. Fill in `slides/key-session-details.md` (the session's aims and audience), and replace the top-level `README.md` with your session's details, including your repo's name in the slides link.
+5. Write the slides in `slides/slides.qmd`, using `example-deck.qmd` as a reference. Put code students will use in `code_examples/` and `exercises/` at the top level (see "Repository layout" below).
+6. Optional: once you no longer need them, delete `example-deck.qmd`, `_SECTION_example.qmd` and the demo images it uses (`assets/sample_*`, `assets/2025-06-25-*.png`, `diagrams/sample_*`).
+7. Push to `main`. The deck is published at `https://<owner>.github.io/<repo>/`.
+
+## Previewing and rendering
+
+Preview a deck locally with VS Code's Quarto **Preview** button, or `quarto preview slides.qmd` from inside `slides/`. Render the full deck with `quarto render --output-dir docs`, also from inside `slides/` (always pass `--output-dir` explicitly -- see "Publishing" below for why). The rendered deck lands in `slides/docs/`.
 
 To publish, push to `main`. A GitHub Actions workflow renders the deck and puts it on GitHub Pages at `https://<owner>.github.io/<repo>/`. A new repo made from this template needs one setting changed first -- see "Publishing" below.
 
@@ -70,6 +85,8 @@ After making any changes to the *custom.scss* file (or *title-slide.scss*), clos
 In this section, `docs/` means `slides/docs/`: every command runs from inside `slides/`.
 
 `.github/workflows/publish.yml` publishes the deck. On every push to `main` it installs Quarto and the Python environment from `slides/uv.lock`, runs `quarto render --output-dir docs` in `slides/`, and deploys `slides/docs/` to GitHub Pages. It also renders (without deploying) on pull requests, so a change that breaks the render shows up as a failed check before you merge. You can re-run it by hand from the Actions tab ("Publish slides" → "Run workflow").
+
+**This template repo publishes `example-deck.qmd` instead.** The workflow has a step that copies it over `slides.qmd` before rendering, but only when the repo is `hsma-programme/hsma_quarto_slide_template`, so repos made from the template skip it and publish their own deck. The copy happens in CI's throwaway checkout and is never committed. To see locally what this repo publishes, preview `example-deck.qmd`.
 
 **One-time setup for a new repo made from this template:** go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. Until you do, the workflow's "Configure Pages" step fails with an error saying Pages isn't enabled. Change the setting, then re-run the workflow.
 
@@ -159,7 +176,7 @@ The code shown is the original `.qmd` text, so it includes things that don't app
 
 The first slide of the deck is generated from `title-slide.html` (a Quarto/Pandoc
 `template-partials` file) and styled by `title-slide.scss`. It is driven entirely by YAML
-frontmatter keys at the top of `slides.qmd`:
+frontmatter keys at the top of `slides.qmd` (`example-deck.qmd` uses most of them):
 
 | Key | Purpose |
 |---|---|
@@ -213,7 +230,7 @@ If a deck needs a fully hand-built title slide, add `data-visibility: hidden` to
 `title-slide-attributes` to hide the generated one, then build your own slide using the
 `.hsma-title` class together with the `.hsma-ts-*` slot classes (`.hsma-ts-text`,
 `.hsma-ts-media-a`, `.hsma-ts-partner`, `.hsma-ts-title-image`, `.hsma-ts-video`, `.hsma-ts-media-row`) to reuse
-the same styling — see the "Custom title slide layout" slide in `slides.qmd` for an example.
+the same styling — see the "Custom title slide layout" slide in `example-deck.qmd` for an example.
 
 
 ## Installed extensions

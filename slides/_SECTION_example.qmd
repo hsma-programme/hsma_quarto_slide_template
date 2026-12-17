@@ -2,7 +2,7 @@
 
 This deck's slide content can be split into separate `_SECTION_*.qmd` files
 next to `slides.qmd` and pulled into it with `{{< include >}}` --
-see the `include` line near the end of `slides.qmd` for how this file is wired in, and the "Fast
+see the `include` line near the end of `example-deck.qmd` for how this file is wired in, and the "Fast
 iteration on a single section" note in README.md for how to preview a
 section like this one on its own.
 

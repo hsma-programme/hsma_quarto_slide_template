@@ -53,6 +53,14 @@ jobs:
       - name: Install Python environment
         run: uv sync --locked
 
+      # This template repo publishes its example deck (example-deck.qmd) to
+      # show off every feature. Repos made from the template don't match this
+      # check, so they skip the step and publish their own slides.qmd. The
+      # copy only happens in CI's throwaway checkout -- nothing is committed.
+      - name: Use the example deck (template repo only)
+        if: github.repository == 'hsma-programme/hsma_quarto_slide_template'
+        run: cp example-deck.qmd slides.qmd
+
       - name: Render
         run: uv run quarto render --output-dir docs
         env:

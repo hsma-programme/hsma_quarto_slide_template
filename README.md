@@ -1,6 +1,7 @@
-> **Making a session from this template?** Start with [slides/README.md](slides/README.md), which
-> explains how to build and publish the slides. Then replace this README with your session's details:
-> it's the page students see when they open the repository.
+> **Making a session from this template?** Follow the checklist in [slides/README.md](slides/README.md),
+> then replace this README with your session's details: it's the page students see when they open the
+> repository. To see what the slides can do, browse the
+> [example deck](https://hsma-programme.github.io/hsma_quarto_slide_template/).
 
 # HSMA - Session XX - Session title
 

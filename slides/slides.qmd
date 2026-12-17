@@ -1,14 +1,20 @@
 ---
-title: "Module x 'I want to do a thing, and use this to achieve something'"
-subtitle: "Session 0A: A session about a thing"
+title: "Module X: Module title"
+subtitle: "Session XX: Session title"
 author:
     name: Session Lead, Coauthors
-tagline: "A spectacular pun"
+tagline: "A short strapline"
+
+# Title slide options -- every key below is optional. The "Custom title
+# slide" table in README.md describes them all, and example-deck.qmd uses
+# most of them.
+
+# A slide before the title slide showing just these logos over the banner
 splash:
   logos:
     - image: "assets/nihr_logo_trimmed.png"
       alt: "NIHR logo"
-      position: top-centre # top-/bottom- + left/centre/right; omit for the centred row
+      position: top-centre
       height: "56px"
     - image: "assets/hsma_logo_tall_tagline_trimmed.png"
       alt: "HSMA logo - Learn, Apply, Implement"
@@ -17,183 +23,54 @@ splash:
 partner-logo: "assets/nihr_logo_trimmed.png"
 partner-logo-alt: "NIHR logo"
 partner-logo-plate: none # the NIHR logo is white - it vanishes on the default white plate
-title-video:
-  youtube: "AExH1e6SvZA" # the ID after `watch?v=` - an unlisted video works fine
-  # video: "assets/intro.mp4" # or a video file instead of `youtube:`
-  # placeholder: true # dashed "Video goes here" box when neither is set
-  # poster: "assets/intro_poster.png"
-  autoplay: true
-  muted: true
-  loop: true
-  no-controls: true # no player controls/hover overlay, no click-to-pause; YouTube shows its thumbnail for ~3.5s to hide its start-up overlay
-qr-code: "https://hsma-programme.github.io/hsma_quarto_slide_template/" # QR code to the hosted deck: `auto` (from the git remote) or a URL, e.g. "https://..."
+qr-code: auto # QR code to this repo's GitHub Pages site; or give a URL
 qr-code-caption: "Get the slides"
-title-box-image:
-  placeholder: false # dashed "Image goes here" box - replace with `image:` (+ `alt:`)
-  image: "assets/sample_front_image.png"
-  # alt: "Description of the image"
-title-audio:
-  src: "https://github.com/hsma-programme/hsma_assets/raw/refs/heads/main/h6_theme.mp3"
-  loop: false
-title-countdown: true # top-left timer, starting when this slide is reached: true = 10 minutes, or e.g. 5 / 2.5 / "5:30"
-title-media-a:
-  image: "assets/hsma_logo.png"
-  alt: "HSMA logo"
-  bare: true # no shadow box behind the transparent logo
-  position: right # under the NIHR logo; omit for top-left
+# title-countdown: true # top-left timer: true = 10 minutes, or e.g. 5 / "5:30"
+# title-video:
+#   youtube: "VIDEO_ID" # the ID after `watch?v=`
+#   autoplay: true
+#   muted: true
+# title-box-image:
+#   image: "assets/my_image.png"
+#   alt: "Description of the image"
+# title-media-a:
+#   image: "assets/my_image.png"
+#   alt: "Description of the image"
+# title-audio:
+#   src: "assets/my_audio.mp3"
+
 format:
   live-revealjs:
     pagetitle: "HSMA Session"
     output-file: index.html # ensures picked up by github hosting
-# The output *directory* (docs/) is passed on the command line
-# (`quarto render --output-dir docs`, see README.md) -- not set here, and
-# not in _quarto.yml either. A per-document output-dir key looks like it
-# would let each deck publish to its own folder, but for this project type
-# Quarto ignores it silently. Setting it at the project level instead works
-# for rendering, but breaks `quarto preview` of a single ad-hoc file (see
-# _quarto.yml's comment). If you add a second deck, give it its own
-# _quarto-<name>.yml project profile (render + docs-keep, no output-dir) and
-# always render it with `quarto render --profile <name> --output-dir
-# docs_<name>` -- see the HSMA vidigi animations deck repo for a worked
-# example with two decks.
-# Shared format/execute/filters/plugins config (including theme,
-# template-partials and title-slide-attributes) lives in _metadata.yml --
-# Quarto merges it in automatically for every document in the project,
-# including sections rendered/previewed standalone. Keeping it out of here
-# avoids two copies of that config drifting apart.
+# Shared styling, plugins and filters live in _metadata.yml -- nothing else
+# is needed here.
 ---
 
-# Getting started
+<!--
+For ready-made layouts (value boxes, code windows, stepping through code,
+fragments...), open example-deck.qmd and preview it, then click "View code"
+on any slide to copy its markdown. The published example deck:
+https://hsma-programme.github.io/hsma_quarto_slide_template/
+-->
 
-A single `#` starts a new section, like this one.
+# Section title
 
+## Slide title
 
-## Slide Example
-
-This is a slide with some text on it.
-
-
-## View code buttons {.show-code}
-
-Click the **View code** button in the bottom-right corner of a slide to see the markdown that built it, and copy it into your own deck.
-
-To add the button to your own slides:
-
-- `{.show-code}` after a slide's title shows the whole slide
-- a `::: {.show-code}` div around part of a slide shows just that part, without changing the slide's layout
-
-
-## Speaker notes {.show-code}
-
-There are some speaker notes on this slide - but you can't see them unless you're in speaker view!
-
-:::{.notes}
-Aha! I'm secret notes.
-:::
-
-
-## No box {.no-box .show-code}
-
-Use the {.no-box} syntax next to your slide title to remove the background grey box.
-
-This only works on second level slides - not # level slides.
-
-
-# Slide templates
-
-Complete slides to copy: click **View code**, paste the code into your deck and change the text.
-
-
-## Key message
-
-Value boxes sit on the left of the slide by default (`align` only centres the text inside them). To centre the box itself, wrap it in a `.centred` div.
-
-::::: {.show-code}
-:::: {.centred}
-
-::: {.value-box align="center" width="60%" font-size="2rem"}
-**One big takeaway**
-:::
-
-::::
-:::::
-
-
-## Process steps
-
-Wrap boxes in a `.value-box-row` to lay them out side by side at equal heights. Attributes set on the row (here `icon-position` and `align`) apply to every box in it, so each box only needs its own content.
-
-::::: {.show-code}
-:::: {.value-box-row icon-position="top" align="center"}
-
-::: {.value-box value="Step 1" icon="fa-solid fa-clipboard" fragment="true"}
-Collect the data
-:::
-
-::: {.value-box value="Step 2" icon="fa-solid fa-gears" fragment="true"}
-Build the model
-:::
-
-::: {.value-box value="Step 3" icon="fa-solid fa-chart-line" fragment="true"}
-Present the results
-:::
-
-::::
-:::::
-
-
-## Tips and warnings
-
-Flag things with the same colour and icon each time, so students learn to spot them at a glance.
-
-:::: {.show-code}
-::: {.value-box icon="fa-solid fa-lightbulb" icon-position="left" color="bg-green" font-size="0.9rem"}
-**Tip:** set a random seed, so you get the same results each time you run your model.
-:::
-
-::: {.value-box icon="fa-solid fa-triangle-exclamation" icon-position="left" color="bg-amber" font-size="0.9rem" fragment="fade-in"}
-**Watch out:** changing the warm-up period changes every result that comes after it.
-:::
-
-::: {.value-box icon="fa-solid fa-triangle-exclamation" icon-position="left" color="bg-red" font-size="0.9rem" fragment="fade-in"}
-**Never** commit patient-identifiable data to GitHub.
-:::
-::::
-
-
-## Further reading
-
-Give a value box an `href` and the whole box becomes a link, which works well for a "further reading" slide. `target="_blank"` on the row opens every link in a new tab, so the deck stays open. `columns="3"` keeps the row at most three boxes wide.
-
-::::: {.show-code}
-:::: {.value-box-row columns="3" icon-position="top" align="center" target="_blank"}
-
-::: {.value-box href="https://hsma.co.uk" icon="fa-solid fa-house"}
-The HSMA programme website
-:::
-
-::: {.value-box href="https://github.com/hsma-programme" icon="fa-brands fa-github"}
-HSMA on GitHub
-:::
-
-::: {.value-box href="https://quarto.org/docs/presentations/revealjs/" icon="fa-solid fa-book"}
-Quarto's guide to reveal.js slides
-:::
-
-::::
-:::::
+Slide content goes here.
 
 
 # Exercise 1
 
 
-## {.slide data-menu-title="Exercise 1" .show-code}
+## {.slide data-menu-title="Exercise 1"}
 
 :::: {.columns}
 
 ::: {.column width='60%'}
 ::: {style='font-size: 75%;'}
-You will be working with the file `exercises/exercise_1.py`. This is a simple model with a single run - no Trial class yet.
+You will be working with the file `exercises/exercise_1.py`.
 :::
 :::
 
@@ -210,10 +87,9 @@ You will be working with the file `exercises/exercise_1.py`. This is a simple mo
 ::: {.column width='60%'}
 ::: {style='font-size: 70%;'}
 #### Part A
-1. Add a second resource to the model
-1. Record how long each patient waits [(store it on the patient object)]{style="color: lightgrey; font-size: 65%;"}
-1. Print the mean wait across all patients
-1. Plot the distribution of waits [(a histogram is fine)]{style="color: lightgrey; font-size: 65%;"}
+1. First task
+1. Second task [(a hint, greyed out)]{style="color: lightgrey; font-size: 65%;"}
+1. Third task
 :::
 :::
 
@@ -222,8 +98,7 @@ You will be working with the file `exercises/exercise_1.py`. This is a simple mo
 ::: {style='font-size: 65%; color: lightgrey;'}
 ### Extensions
 
-- Halve the time between arrivals. What happens to the waits?
-- Try a different number of resources. How many do you need to keep the mean wait under 10 minutes?
+- An extension task for anyone who finishes early
 :::
 :::
 :::
@@ -231,749 +106,24 @@ You will be working with the file `exercises/exercise_1.py`. This is a simple mo
 ::::
 
 ::: {.notes}
-How this slide is built: the `# Exercise 1` section header is the slide students see first. This slide has no title, which leaves more room for the tasks, but `data-menu-title` still gives it a name in the slide menu. The time box shows how long the exercise lasts, hints are greyed out next to the task they belong to, and the extensions appear on a click so they don't distract from the main tasks.
+Speaker notes for the exercise.
 :::
-
-
-# Text and layout
-
-
-## Two columns {.show-code}
-
-:::: {.columns}
-
-::: {.column width='50%'}
-
-Here is column 1
-
-:::
-
-::: {.column width='50%'}
-
-Here is column 2
-
-:::
-
-::::
-
-
-## Shrinking text {.show-code}
-
-Wrap a block in a div with a `font-size` to shrink everything inside it, including lists and code.
-
-::: {style='font-size: 75%;'}
-This paragraph is at 75%, which is a good way to fit a longer explanation next to a plot or some code.
-:::
-
-Use a span for a short aside. [Like this one, at 65% and greyed out.]{style="color: lightgrey; font-size: 65%;"}
-
-Add `{.smaller}` after a slide's title to shrink the whole slide (the next slide does this).
-
-::: {style='font-size: 35%;'}
-Very small text is fine for references students will look at after the session, e.g. [Quarto's guide to reveal.js slides](https://quarto.org/docs/presentations/revealjs/).
-:::
-
-
-## Shrinking text - things to watch {.smaller}
-
-- **Keep text students need during the session readable.** Tasks, key points and code they'll type should stay close to full size, as students may be watching your shared screen in a small window. Tiny text is best kept for references they'll explore afterwards in the published deck.
-- **Sizes multiply when you nest them.** A 65% span inside a 70% div comes out at about 45%.
-- **Value boxes ignore a wrapping div.** Their text is sized in `rem`, so set the box's own `font-size` attribute instead.
-- **Shrinking is a cue to split.** If you're shrinking the main content just to fit it on, it may work better as two slides.
-
-
-# Revealing content step by step
-
-
-## Incremental list reveal {.show-code}
-
-This will be on the screen at the start.
-
-:::{.incremental}
-
-- Here's bullet point 1
-- Here's bullet point 2
-
-:::
-
-
-## Fragments {.show-code}
-
-This will be on the screen at the start.
-
-:::{.fragment}
-
-This won't appear until you press a button.
-
-:::
-
-:::{.fragment}
-
-Then this will appear when you're ready.
-
-![](assets/hsma_logo.png)
-
-:::
-
-
-## Focus lists
-
-You can use the {.focus-list} div to auto fade in and out as you move through a list
-
-:::: {.show-code}
-::: {.focus-list}
-* First important point
-* Second important point (previous one dims!)
-* Third important point
-:::
-::::
-
-
-## Focus lists - nested
-
-This works with indented lists too
-
-:::: {.show-code}
-::: {.focus-list}
-* First important point
-  * And a sub-point on that matter
-* Second important point (previous one dims!)
-  * And a sub-point on that matter
-    * ... and a really nested point
-* Third important point
-:::
-::::
-
-
-## Focus lists - numbered
-
-And with numbered lists, where the numbers dim along with their points
-
-:::: {.show-code}
-::: {.focus-list}
-1. Arrivals join the queue
-2. A nurse becomes free
-3. The patient at the front is seen
-:::
-::::
-
-
-# Value boxes
-
-
-## Value boxes {.show-code}
-
-The Slide templates section has more layouts: key messages, process steps, tips and further reading.
-
-::: {.value-box color="bg-amber" font-color="black" font-size="1.25rem"}
-
-**Value boxes**
-
-A simple value box can help convey points, especially when combined with fragments.
-
-:::
-
-
-## Value boxes with fragments {.show-code}
-
-::: {.fragment .fade-in-then-semi-out}
-
-::: {.value-box color="bg-light-blue" font-color="black" font-size="1.25rem"}
-
-**Value boxes**
-
-A simple value box can help convey points, especially when combined with fragments.
-
-:::
-
-:::
-
-::: {.fragment}
-
-::: {.value-box color="bg-amber" font-color="black" font-size="1.25rem"}
-
-**Value boxes**
-
-Like this!
-
-:::
-
-
-:::
-
-
-## Icon boxes {.show-code}
-
-::: {.value-box icon="bi-arrow-down-up" color="bg-light-blue" font-color="black" icon-color="black" width="60%" align="center"}
-And here's a more advanced type of box with an icon
-:::
-
-::: {.value-box value="Big text" icon="bi-arrow-down-up" color="bg-light-blue" font-color="black" icon-color="black" width="60%" align="center" fragment="fade-in-then-out"}
-And here's a more advanced type of box with an icon and a value
-:::
-
-::: {.value-box fragment="strike" width="60%" align="center"}
-And one without an icon
-:::
-
-
-## Choosing the order boxes appear {.show-code}
-
-:::: {.columns}
-
-::: {.column width="50%"}
-### Left Column
-::: {.value-box fragment="true" index="2"}
-This appears SECOND (Index 2)
-:::
-:::
-
-::: {.column width="50%"}
-### Right Column
-::: {.value-box fragment="true" index="1"}
-This appears FIRST (Index 1)
-:::
-:::
-
-::::
-
-
-# Images and media
-
-
-## Building up an image
-
-`.r-stack` places its contents on top of each other. Make the second image a fragment and it appears over the first on the next click, which is handy for revealing annotations on a diagram or screenshot. Both images need the same dimensions to line up.
-
-:::: {.show-code}
-::: {.r-stack}
-![](diagrams/sample_diagram.drawio.svg){height=300 fig-alt="A simple process diagram"}
-
-![](diagrams/sample_diagram_annotated.drawio.svg){.fragment height=300 fig-alt="The same diagram with its middle step circled"}
-:::
-::::
-
-
-## Click to enlarge
-
-Add `.lightbox` to an image and clicking it opens it full screen. Use this for detailed screenshots or GIFs you've had to shrink to fit on the slide. For a plot made by a code cell, use the `#| lightbox: true` cell option instead.
-
-::: {.show-code}
-![](assets/2025-06-25-16-29-01.png){.lightbox height=300 fig-alt="GitHub Pages settings, publishing from the docs folder of the main branch"}
-:::
-
-
-## GIFs that play once
-
-A GIF that loops forever pulls attention away from whatever you say next. Add `.play-once` and it plays once, then holds its last frame. It starts again whenever you come back to the slide, and when you click it.
-
-::::: {.show-code}
-:::: {.columns}
-::: {.column width="50%"}
-**Loops** (the default)
-
-![](assets/sample_queue.gif){width="95%" fig-alt="Four patients join a queue and are seen by a nurse one at a time"}
-:::
-::: {.column width="50%"}
-**`.play-once`**
-
-![](assets/sample_queue.gif){.play-once width="95%" fig-alt="Four patients join a queue and are seen by a nurse one at a time"}
-:::
-::::
-:::::
-
-`{gif-plays=3}` plays a GIF three times, and `.play-once` after a slide's title applies to every GIF on it.
-
-
-## Embedding a website
-
-An `<iframe>` puts a live, clickable website on the slide, so you can show documentation or a tool without leaving the deck.
-
-::: {.show-code}
-<iframe width="1100" height="500" src="https://hsma-tools.github.io/vidigi/" title="vidigi documentation"></iframe>
-:::
-
-::: {.notes}
-Some sites refuse to be shown inside another page and will appear blank - GitHub Pages sites are fine. You need an internet connection when presenting, so keep a screenshot as a backup.
-:::
-
-
-# Showing code
-
-
-## Defining code snippets in the qmd file {.show-code}
-
-```{python}
-import plotly.express as px
-
-px.scatter(x=[1,2,3], y=[2,3,4])
-```
-
-
-## Defining and running code snippets in the qmd file {.show-code}
-
-```{python}
-#| eval: true
-
-import plotly.express as px
-import plotly.io as pio
-pio.renderers.default = "notebook"
-
-px.scatter(x=[1,2,3], y=[2,3,4], height=400)
-```
-
-
-## Including just the output {.show-code}
-
-```{python}
-#| eval: true
-#| echo: false
-
-import plotly.express as px
-import plotly.io as pio
-pio.renderers.default = "notebook"
-
-px.scatter(x=[1,2,3], y=[2,3,4])
-```
-
-
-## Importing code snippets from files {.show-code}
-
-Include paths are relative to the `slides/` folder, so `../` reaches the student-facing folders (`code_examples/`, `exercises/`) at the top of the repo.
-
-```{python}
-{{< include ../code_examples/code_example_1.py >}}
-```
-
-
-## Importing and running code snippets {.show-code}
-
-```{python}
-#| eval: true
-{{< include ../code_examples/code_example_1.py >}}
-```
-
-
-## Code windows
-
-Wrap a code block in a `.codewindow` div to frame it as an editor window. A line of text before the code becomes the file tab, so students can see which file the code belongs in.
-
-:::: {.show-code}
-::: {.codewindow .python}
-model.py
-```{.python}
-class Model:
-    def __init__(self, param):
-        self.param = param
-        self.env = simpy.Environment()
-        self.patient_counter = 0
-```
-:::
-::::
-
-
-## Highlighting what changed
-
-When you build up some code over several slides, dim the lines students have already seen so the new ones stand out (`code-line-style` with the `emphasis` preset). Also mark the new lines with a `# NEW` comment, so they're still easy to spot when students copy the code.
-
-:::: {.show-code}
-::: {.codewindow .python}
-model.py
-```{.python code-line-style="dim:1-5,focus:6" code-line-style-preset="emphasis"}
-class Model:
-    def __init__(self, param):
-        self.param = param
-        self.env = simpy.Environment()
-        self.patient_counter = 0
-        self.logger = EventLogger(env=self.env)  # NEW
-```
-:::
-::::
-
-
-## Stepping through code
-
-Separate `code-line-style` steps with `|` and each click moves the focus to the next part of the code. The leading `|` means the code starts with nothing highlighted.
-
-:::: {.show-code}
-::: {.codewindow .python}
-trial.py
-```{.python code-line-style="|focus:1-3|focus:5-8|focus:10-11" code-line-style-preset="emphasis"}
-class Trial:
-    def __init__(self, param):
-        self.param = param
-
-    def run_trial(self):
-        for run in range(self.param.number_of_runs):
-            my_model = Model(self.param, run_number=run)
-            my_model.run()
-
-    def get_results(self):
-        return pd.DataFrame(self.results)
-```
-:::
-::::
-
-
-## Code that follows the explanation
-
-Give `code-line-style-follow` a CSS selector and the code's steps move along with other fragments on the slide, here the bullets on the right. `li.fragment` matches the items of an `.incremental` list.
-
-::::: {.show-code}
-:::: {.columns}
-::: {.column width="55%"}
-```{.python code-line-style="|focus:1|focus:2|focus:3-4" code-line-style-follow="li.fragment" code-line-style-preset="emphasis"}
-with self.nurse.request() as req:
-    yield req
-    sampled_time = random.expovariate(1 / 6)
-    yield self.env.timeout(sampled_time)
-```
-:::
-::: {.column width="45%"}
-::: {.incremental}
-- Ask for a nurse
-- Wait in the queue until one is free
-- Spend some time with them
-:::
-:::
-::::
-:::::
-
-
-## Code focus {.show-code}
-
-The code focus extension highlights lines from fragments placed under the code. With `.current-only`, each explanation replaces the one before, rather than building up a list like the previous slide.
-
-```{python}
-#| eval: false
-answer = "42"
-question = "What is the answer to life, the universe, and everything?"
-print(f"Question: '{question}'\n Answer: '{answer}'")
-```
-
-::: {.fragment .current-only data-code-focus="1"}
-When this fragment is shown, the first line of code will have the `focus` class added to it and it gets highlighted.
-:::
-
-::: {.fragment .current-only data-code-focus="3"}
-Then this line when we move through
-:::
-
-
-## Before and after {.show-code}
-
-:::: {.columns}
-
-::: {.column width='50%'}
-**Before** - `hi:` marks the lines to delete
-
-::: {.codewindow .python}
-model.py
-```{.python code-line-numbers="false" code-line-style="hi:5"}
-def attend_clinic(self, patient):
-    start = self.env.now
-    with self.nurse.request() as req:
-        yield req
-        print(f"Seen at {self.env.now}")
-        patient.wait = self.env.now - start
-```
-:::
-:::
-
-::: {.column width='50%'}
-**After** - `chg:` marks the edited lines
-
-::: {.codewindow .python}
-model.py
-```{.python code-line-numbers="false" code-line-style="chg:3"}
-def attend_clinic(self, patient):
-    start = self.env.now
-    with self.nurse.request(priority=1) as req:
-        yield req
-        patient.wait = self.env.now - start
-```
-:::
-:::
-
-::::
-
-
-## Typing out code
-
-Put two or more versions of a code block in a `.code-typewriter` div, and each click types the changes from one version to the next. This works well for building up code with beginners, as it gives you time to talk through each addition.
-
-:::: {.show-code}
-::: {.code-typewriter}
-```{.python}
-import streamlit as st
-
-st.slider("Pick a number", 0, 10)
-```
-
-```{.python}
-import streamlit as st
-
-chosen_value = st.slider("Pick a number", 0, 10)
-```
-
-```{.python}
-import streamlit as st
-
-chosen_value = st.slider("Pick a number", 0, 10)
-
-st.write(f"Chosen value: {chosen_value}")
-```
-:::
-::::
-
-
-## Typing out code, with captions
-
-Write a line of text after a version and it becomes that version's caption. The caption changes as the next version starts typing, so you can explain each step as it appears.
-
-:::: {.show-code}
-::: {.code-typewriter}
-```{.python}
-name = st.text_input("What's your name?")
-```
-
-Ask for a name.
-
-```{.python}
-name = st.text_input("What's your name?")
-
-if name:
-    st.write(f"Hello, {name}!")
-```
-
-Greet them, but only once they've typed something: `name` is `""` until then.
-:::
-::::
-
-
-## Editing a line in place
-
-When only part of a line changes, just that part is deleted and retyped. `typed-highlight="true"` puts a background behind the new code, so students can see exactly what changed.
-
-:::: {.show-code}
-::: {.code-typewriter typed-highlight="true"}
-```{.python}
-def patient_generator(self):
-    while True:
-        yield self.env.timeout(5)
-        self.env.process(self.attend_clinic())
-```
-
-A patient arrives exactly every 5 minutes.
-
-```{.python}
-def patient_generator(self):
-    while True:
-        sampled_inter = random.expovariate(1 / 5)
-        yield self.env.timeout(sampled_inter)
-        self.env.process(self.attend_clinic())
-```
-
-Now they arrive every 5 minutes *on average*, sampled from an exponential distribution.
-:::
-::::
-
-
-# Running code live
-
-
-## Python scratchpad
-
-Press **Y** at any point in the deck to bring up a Python window over the slides for a quick demonstration, then press **Esc** to dismiss it.
-
-Or add `.pyodide-try` to a Python code block for a button that opens the window with that code ready to run:
-
-::: {.show-code}
-```{.python .pyodide-try show-code="true"}
-waits = [12, 45, 7, 30]
-print(f"Mean wait: {sum(waits) / len(waits)} minutes")
-```
-:::
-
-
-## Try it buttons that build on each other
-
-Buttons with the same `group` share their variables, like cells in a notebook, so run the left one before the right one. A `.pyodide-setup` block runs first and isn't shown on the slide.
-
-::::: {.show-code}
-```{.python .pyodide-setup group="waits"}
-import pandas as pd
-```
-
-:::: {.columns}
-::: {.column width="50%"}
-```{.python .pyodide-try group="waits" show-code="true"}
-waits = pd.DataFrame({
-    "clinic": ["A", "A", "B", "B"],
-    "wait": [12, 45, 7, 30],
-})
-waits
-```
-:::
-::: {.column width="50%"}
-```{.python .pyodide-try group="waits" show-code="true" label="Then try this"}
-waits.groupby("clinic")["wait"].mean()
-```
-:::
-::::
-:::::
-
-
-## Plots from a Try it button
-
-`autorun="true"` runs the code as soon as the window opens, so one click shows the plot. Packages that come with Pyodide, such as numpy, pandas and matplotlib, load when they're imported.
-
-::: {.show-code}
-```{.python .pyodide-try show-code="true" autorun="true" label="Show the plot"}
-import matplotlib.pyplot as plt
-import numpy as np
-
-waits = np.random.exponential(20, 500)
-plt.hist(waits, bins=30)
-plt.xlabel("Wait (minutes)")
-plt.show()
-```
-:::
-
-::: {.notes}
-Python only downloads the first time a window is opened, which takes a few seconds. Open one before the session starts, or set `preload: idle` under `pyodide-popup` in `_metadata.yml`.
-:::
-
-
-## Editable code on the slide {.show-code}
-
-```{pyodide}
-import matplotlib.pyplot as plt
-import numpy as np
-
-x = np.random.normal(170, 10, 250)
-plt.hist(x)
-plt.show()
-```
-
-
-## Embedded Streamlit {.show-code}
-
-```{stlite-python}
-import micropip
-await micropip.install("plotly")
-
-import streamlit as st
-from plotly import express as px
-
-st.title("Sample App")
-
-st.slider("Choose a number between 1 and 10", min_value=1, max_value=10, value=5)
-
-st.plotly_chart(
-    px.scatter(x=[1,2,3], y=[2,3,4])
-)
-```
-
-
-# The title slide
-
-
-## Custom title slide layout
-
-The title slide (the very first slide of the deck) is generated from the
-`title-slide.html` partial and styled by `title-slide.scss`. It is driven
-entirely by YAML frontmatter keys — see the top of this file for the values
-used to build this deck's title slide:
-
-- `title`, `subtitle` — the module/session text
-- `author` — as before; the author name is coloured via `$hsma-title-author-color`
-- `tagline` — short strapline, coloured via `$hsma-title-tagline-color`
-- `partner-logo` / `partner-logo-alt` — a logo shown on a white plate, top-right
-
-
-## Custom title slide layout (continued)
-
-- `title-image` — a small image/GIF (or `video:`) shown above the title text
-- `title-media-a` — a single image/video panel, top-left of the slide (`position: right` moves it
-  under the partner logo; `bare: true` drops its shadow box)
-- `title-countdown` — a timer, top-left: `true` = 10 minutes, or give minutes / `"m:ss"`
-- `title-media` — a list of image/video panels, bottom-right of the slide
-- `title-box-image` — an image just above the title box, matching its width (`image:`/`alt:`,
-  or `placeholder: true`)
-- `title-video` — a video panel, bottom-right: `youtube:` (video ID) or `video:` (file); `no-controls: true` hides the player UI; `placeholder: true` shows an empty box
-
-
-## Custom title slide layout (continued)
-
-- `splash` — adds a slide *before* the title slide with just `logos` over the
-  banner (optional `background:` overrides the title slide's background); each
-  logo takes an optional `position:` (e.g. `top-centre`, `bottom-right`) and `height:`
-- `title-audio` — `src:` (and optional `loop: true`) for audio that starts when
-  the title slide is shown and stops when you move off it
-- `partner-logo-plate` — `none` or `dark` for white logos that vanish on the white plate
-- `qr-code` — QR code to the hosted deck: `auto` works out the GitHub Pages URL, or give a URL
-  (optional `qr-code-caption:`)
-
-Every key is optional. Leave all of them out and the title slide falls back
-to the original centred title/author layout.
-
-Each media slot accepts either `image:` (works for GIFs too) or `video:`
-(plus optional `poster:` and `autoplay: true`).
-
-
-## Custom Title Slide - Escape hatch
-
-If a deck needs a hand-built title slide instead of the generated one, add
-`data-visibility: hidden` to `title-slide-attributes` to hide the generated
-slide, then reuse the same styling on a normal slide with the `.hsma-title`
-class and the `.hsma-ts-*` slot classes shown below:
-
-```markdown
-::: {.hsma-title}
-
-::: {.hsma-ts-text}
-# My Custom Title
-:::
-
-:::
-```
 
 
 <!--
-This template demonstrates splitting a deck into `_SECTION_*.qmd` files that
-sit next to this file and pulling them in with `{{< include >}}`. Starting a
-new deck from this template? Follow the same pattern: put a section's slides
-in their own `_SECTION_<topic>.qmd` file in this folder (no front matter
-needed -- shared styling comes from `_metadata.yml`), then include it below in
-delivery order. Keep section files in this folder rather than a subfolder --
-see "Repository layout" in README.md for why. See `_SECTION_example.qmd` for
-an example.
+Longer decks can be split into section files: put a section's slides in a
+`_SECTION_<topic>.qmd` file next to this one (no front matter needed), then
+include it where it belongs in the deck. Keep section files in this folder,
+not a subfolder -- see "Repository layout" in README.md.
 -->
 
-{{< include _SECTION_example.qmd >}}
+<!-- {{< include _SECTION_topic.qmd >}} -->
 
 
-# After the session
+# Summary
 
+## Key takeaways
 
-## Using the slides after the session
-
-Students coming back to a deck as reference material can:
-
-- press **A** (or **Tools → Show all steps** in the ☰ menu) to show every slide complete, with no fragments or code steps to click through
-- press **Ctrl+Shift+F** (or the **Search** tab in the ☰ menu) to find a slide, e.g. the one with `st.session_state` on it
-
-Link straight to the all-steps version from a course page by adding `?fragments=false` to the deck's URL:
-
-::: {.show-code}
-[Slides](index.html) · [Slides with all steps shown](index.html?fragments=false)
-:::
-
-
-## Showing all steps - things to watch {.smaller}
-
-- **Check each slide still makes sense when it's complete.** With steps off, a slide shows everything at once, including an answer you reveal on a click. If an exercise's answer should stay hidden until the session, keep it on its own slide.
-- **Fragments that disappear again stay hidden.** `fade-out`, `current-visible` and the code focus slide's `.current-only` fragments are hidden, as they would be at the end of the slide, so don't put anything students need to keep in them.
-- **Code steps are merged.** A `code-line-style` block with several steps highlights every step's lines at once, and a typewriter block shows its final version, with its captions as a numbered list.
-- **The choice is remembered in each browser.** If the deck opens with all steps shown when you come to present, a notice says so: press **A** to step through again.
+- First key point
+- Second key point
+- Third key point
